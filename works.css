@@ -214,3 +214,24 @@ body {
     padding: 0.6rem 1rem;
   }
 }
+
+.my_design {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.design-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.design-card {
+    transition: transform 0.3s;
+}
+
+.design-card:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
