@@ -19,7 +19,7 @@
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
 
-  <!-- React 18 & Babel Standalone (Zero-build single-page React setup) -->
+  <!-- React 18 & Babel Standalone -->
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
@@ -32,7 +32,7 @@
     const { useState, useEffect, useRef } = React;
 
     /* ==========================================================================
-       PORTFOLIO DATA (Easy to edit! All paths preserved)
+       PORTFOLIO DATA
        ========================================================================== */
     const PORTFOLIO_DATA = {
       profile: {
@@ -115,14 +115,14 @@
         }
       ],
       certificates: [
-        { title: "Graphic Design Essentials", src: "/assets/cert001.png", tag: "Design" },
-        { title: "AI in the Classroom", src: "/assets/cert002.png", tag: "AI" },
-        { title: "Journey to AI and Machine Learning", src: "/assets/cert003.jpg", tag: "AI & ML" },
-        { title: "A-SYS", src: "/assets/cert004.jpg", tag: "Systems" },
-        { title: "Tech Nexus 2024", src: "/assets/cert005.jpg", tag: "Tech Event" },
-        { title: "SKTK Development Project", src: "/assets/cert006.jpg", tag: "Development" },
-        { title: "Python Essentials 1", src: "/assets/cert007.png", tag: "Python" },
-        { title: "Network Setup Volunteer", src: "/assets/cert008.jpg", tag: "Networking" }
+        { title: "Graphic Design Essentials", src: "/assets/cert/cert001.png", tag: "Design", pinColor: "red", tilt: "-1.8deg" },
+        { title: "AI in the Classroom", src: "/assets/cert/cert002.png", tag: "AI", pinColor: "blue", tilt: "1.4deg" },
+        { title: "Journey to AI and Machine Learning", src: "/assets/cert/cert003.jpg", tag: "AI & ML", pinColor: "yellow", tilt: "-1.2deg" },
+        { title: "A-SYS", src: "/assets/cert/cert004.jpg", tag: "Systems", pinColor: "red", tilt: "1.9deg" },
+        { title: "Tech Nexus 2024", src: "/assets/cert/cert005.jpg", tag: "Tech Event", pinColor: "blue", tilt: "1.5deg" },
+        { title: "SKTK Development Project", src: "/assets/cert/cert006.jpg", tag: "Development", pinColor: "yellow", tilt: "-1.6deg" },
+        { title: "Python Essentials 1", src: "/assets/cert/cert007.png", tag: "Python", pinColor: "red", tilt: "1.2deg" },
+        { title: "Network Setup Volunteer", src: "/assets/cert/cert008.jpg", tag: "Networking", pinColor: "blue", tilt: "-2deg" }
       ],
       skills: [
         {
@@ -159,52 +159,117 @@
       ],
       designs: [
         {
-          title: "UI Concept 01",
-          subtitle: "Coming Soon",
-          text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. SOON TO BE POSTED.",
-          gradient: "linear-gradient(135deg, #FF9A9E 0%, #FECFEF 100%)"
+          title: "Senior Citizen Logo",
+          tag: "Branding",
+          folderColor: "manila",
+          text: "Official logo of the OSCA SV6",
+          slides: [
+            "/assets/seniorlogo.png"
+          ]
         },
         {
-          title: "Brand Identity 02",
-          subtitle: "Coming Soon",
-          text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. SOON TO BE POSTED.",
-          gradient: "linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)"
+          title: "Duck Hunt UI",
+          tag: "Game User Interface",
+          folderColor: "blue",
+          text: "Logo system, typography, and brand guidelines.",
+          slides: [
+            "/assets/duckhunt/1.jpg",
+            "/assets/duckhunt/2.jpg",
+            "/assets/duckhunt/3.jpg",
+            "/assets/duckhunt/4.jpg",
+            "/assets/duckhunt/5.jpg",
+            "/assets/duckhunt/6.jpg"
+          ]
         },
         {
-          title: "Mobile Prototype 03",
-          subtitle: "Coming Soon",
-          text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. SOON TO BE POSTED.",
-          gradient: "linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%)"
+          title: "Multimedia Projects",
+          tag: "Subject Requirement",
+          folderColor: "red",
+          text: "Multimedia projects for the subject of Multimedia Systems.",
+          slides: [
+            "/assets/mm/MM1.jpg",
+            "/assets/mm/MM2.png",
+            "/assets/mm/MM3.png"
+          ]
+        },
+        {
+          title: "Art Appreciation Project",
+          tag: "Subject Requirement",
+          folderColor: "blue",
+          text: "Art Appreciation project for GEED.",
+          slides: [
+            "/assets/artapp/01.jpg",
+            "/assets/artapp/02.png",
+            "/assets/artapp/03.png"
+          ]
+        },
+        {
+          title: "BananaQ Logo",
+          tag: "App Branding",
+          folderColor: "yellow",
+          text: "Brand identity of our application.",
+          slides: [
+            "/assets/BananaQ/logo.png"
+          ]
+        },
+        {
+          title: "BananaQ Prototype",
+          tag: "App Design",
+          folderColor: "green",
+          text: "Interactive mobile application wireframes and screens.",
+          slides: [
+            "/assets/BananaQ/17.png",
+            "/assets/BananaQ/16.png",
+            "/assets/BananaQ/15.png",
+            "/assets/BananaQ/14.png",
+            "/assets/BananaQ/13.png",
+            "/assets/BananaQ/12.png",
+            "/assets/BananaQ/11.png",
+            "/assets/BananaQ/10.png",
+            "/assets/BananaQ/9.png",
+            "/assets/BananaQ/8.png",
+            "/assets/BananaQ/7.png",
+            "/assets/BananaQ/6.png",
+            "/assets/BananaQ/5.png",
+            "/assets/BananaQ/4.png",
+            "/assets/BananaQ/3.png",
+            "/assets/BananaQ/2.png",
+            "/assets/BananaQ/1.png"
+          ]
         }
       ],
       projects: [
         {
+          id: "avp",
           title: "Apple Vision Pro",
           tag: "Product Showcase",
           description: "Interactive spatial computing showcase inspired by modern hardware storytelling.",
           url: "https://yhnlhee.github.io/avpshowcase/",
-          gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+          icon: "https://www.apple.com/v/apple-vision-pro/l/images/overview/hero/hero__cvgr5aj1ttsi_large_2x.jpg"
         },
         {
+          id: "namsan",
           title: "Namsan, South Korea",
           tag: "Travel & Culture",
           description: "Visual web experience highlighting Seoul's iconic landmark and scenery.",
           url: "https://yhnlhee.github.io/namsan/",
-          gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
+          icon: "https://upload.wikimedia.org/wikipedia/commons/0/09/Flag_of_South_Korea.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
         },
         {
+          id: "aureliana",
           title: "Aureliana Gallery",
           tag: "Digital Exhibition",
           description: "Curated digital gallery with smooth layouts and refined aesthetic presentation.",
           url: "https://yhnlhee.github.io/aurelianagallery/",
-          gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
+          icon: "https://yhnlhee.github.io/aurelianagallery/logo/aurelianalogo.png"
         },
         {
+          id: "rickmorty",
           title: "Rick and Morty Wiki",
           tag: "REST API Integration",
           description: "Dynamic character explorer powered by live API data fetching and filtering.",
           url: "https://yhnlhee.github.io/charactersapi/",
-          gradient: "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"
+          icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBbPMqM6KfcKpoutL-GDeQ5Gl58s8bLt6RyZrt8nQpWw&s"
         }
       ],
       socials: [
@@ -217,7 +282,40 @@
     };
 
     /* ==========================================================================
-       MINIMALIST VECTOR ICONS
+       AUTO-INDEX HELPER FOR DESIGN FOLDER IMAGES
+       ========================================================================== */
+    const FALLBACK_GRADIENTS = [
+      "linear-gradient(135deg, #FF9A9E 0%, #FECFEF 100%)",
+      "linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)",
+      "linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%)",
+      "linear-gradient(135deg, #f6d365 0%, #fda085 100%)"
+    ];
+
+    function normalizeDesignSlides(slides = [], projectTitle = "Design") {
+      return slides.map((item, index) => {
+        const num = String(index + 1).padStart(2, "0");
+        const defaultGradient = FALLBACK_GRADIENTS[index % FALLBACK_GRADIENTS.length];
+        if (typeof item === "string") {
+          return {
+            src: item,
+            indexLabel: num,
+            label: `${projectTitle} — Screen ${num}`,
+            caption: `Image ${index + 1} of ${slides.length}`,
+            gradient: defaultGradient
+          };
+        }
+        return {
+          ...item,
+          indexLabel: num,
+          label: item.label || `${projectTitle} — Screen ${num}`,
+          caption: item.caption || `Image ${index + 1} of ${slides.length}`,
+          gradient: item.gradient || defaultGradient
+        };
+      });
+    }
+
+    /* ==========================================================================
+       MINIMALIST VECTOR ICONS & PROJECT APP DOCK ICONS
        ========================================================================== */
     function NavIcon({ id }) {
       const common = {
@@ -269,6 +367,62 @@
       }
     }
 
+    function ProjectAppIcon({ id }) {
+      const common = {
+        width: 24,
+        height: 24,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "#ffffff",
+        strokeWidth: 2,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": "true"
+      };
+
+      switch (id) {
+        case "avp":
+          return (
+            <svg {...common}>
+              <path d="M2.5 11.5C2.5 8.8 5.5 7 12 7s9.5 1.8 9.5 4.5c0 2.5-1.5 4.5-4.3 4.5-2.1 0-3.2-1.4-5.2-1.4s-3.1 1.4-5.2 1.4c-2.8 0-4.3-2-4.3-4.5z" />
+              <path d="M6.5 11.5h11" opacity="0.65" />
+            </svg>
+          );
+        case "namsan":
+          return (
+            <svg {...common}>
+              <line x1="12" y1="2" x2="12" y2="6" />
+              <rect x="9" y="6" width="6" height="3.5" rx="1" />
+              <path d="M10.5 9.5v9.5M13.5 9.5v9.5" />
+              <path d="M6 21h12" />
+            </svg>
+          );
+        case "aureliana":
+          return (
+            <svg {...common}>
+              <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+              <circle cx="9" cy="9.5" r="1.5" />
+              <path d="M4.5 17.5l4.8-4.8 3.2 3.2 3-3.5 4 5.1" />
+            </svg>
+          );
+        case "rickmorty":
+          return (
+            <svg {...common}>
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M12 6.5c3 0 5.5 2.5 5.5 5.5s-2.5 5.5-5.5 5.5-5.5-2.5-5.5-5.5" />
+              <circle cx="12" cy="12" r="2" />
+            </svg>
+          );
+        default:
+          return (
+            <svg {...common}>
+              <circle cx="12" cy="12" r="9" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+            </svg>
+          );
+      }
+    }
+
     function ExternalArrowIcon() {
       return (
         <svg
@@ -289,7 +443,7 @@
     }
 
     /* ==========================================================================
-       SCROLL REVEAL HOOK (Smooth Apple-like entrance transitions)
+       SCROLL REVEAL HOOK
        ========================================================================== */
     function useScrollReveal() {
       useEffect(() => {
@@ -311,7 +465,7 @@
     }
 
     /* ==========================================================================
-       WINDOW CHROME COMPONENT (No 3-dot traffic lights on desktop or mobile)
+       WINDOW CHROME COMPONENT
        ========================================================================== */
     function MacWindow({ title, badge, children, className = "" }) {
       return (
@@ -327,11 +481,11 @@
 
     /* ==========================================================================
        FLOATING DOCK / FERRIS-WHEEL NAVIGATION
-       - Desktop: Full floating dock bar
-       - Mobile: Logo on left + Single smooth React Ferris-wheel slot on right
        ========================================================================== */
     function FloatingDock({ activeSection, onNavigate }) {
       const [hoveredIndex, setHoveredIndex] = useState(null);
+      const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, opacity: 0 });
+      const itemRefs = useRef([]);
       const touchStartY = useRef(null);
 
       const navItems = PORTFOLIO_DATA.navItems;
@@ -340,13 +494,30 @@
         navItems.findIndex((item) => item.id === activeSection)
       );
 
-      // Cycle to next section when tapping the mobile Ferris-wheel pill
+      const targetIndex = hoveredIndex !== null ? hoveredIndex : activeIndex;
+
+      useEffect(() => {
+        const updateIndicator = () => {
+          const el = itemRefs.current[targetIndex];
+          if (el) {
+            setPillStyle({
+              left: el.offsetLeft,
+              width: el.offsetWidth,
+              opacity: 1
+            });
+          }
+        };
+
+        updateIndicator();
+        window.addEventListener("resize", updateIndicator);
+        return () => window.removeEventListener("resize", updateIndicator);
+      }, [targetIndex]);
+
       const handleFerrisTap = () => {
         const nextIndex = (activeIndex + 1) % navItems.length;
         onNavigate(navItems[nextIndex].id);
       };
 
-      // Swipe up/down on the Ferris-wheel pill to spin forward/backward
       const handleTouchStart = (e) => {
         touchStartY.current = e.touches[0].clientY;
       };
@@ -380,40 +551,53 @@
 
             <div className="dock-divider" aria-hidden="true"></div>
 
-            {/* Desktop Full Dock List */}
-            <ul className="dock-list desktop-dock-list">
+            <ul
+              className="dock-list desktop-dock-list"
+              onMouseLeave={() => setHoveredIndex(null)}
+            >
+              <li
+                className={`dock-sliding-pill ${hoveredIndex !== null ? "is-previewing" : "is-locked"}`}
+                style={{
+                  transform: `translate3d(${pillStyle.left}px, 0, 0)`,
+                  width: `${pillStyle.width}px`,
+                  opacity: pillStyle.opacity
+                }}
+                aria-hidden="true"
+              />
+
               {navItems.map((item, idx) => {
-                const isActive = activeSection === item.id;
-                const isHovered = hoveredIndex === idx;
-                const isNeighbor = hoveredIndex !== null && Math.abs(hoveredIndex - idx) === 1;
+                const isLockedActive = activeSection === item.id;
+                const isHighlighted = targetIndex === idx;
 
                 return (
-                  <li key={item.id} className="dock-item-wrap">
+                  <li
+                    key={item.id}
+                    ref={(el) => (itemRefs.current[idx] = el)}
+                    className="dock-item-wrap"
+                  >
                     <a
                       href={`#${item.id}`}
-                      className={`dock-item ${isActive ? "is-active" : ""} ${
-                        isHovered ? "is-hovered" : isNeighbor ? "is-neighbor" : ""
+                      className={`dock-item ${isLockedActive ? "is-locked-active" : ""} ${
+                        isHighlighted ? "is-highlighted" : ""
                       }`}
                       onMouseEnter={() => setHoveredIndex(idx)}
-                      onMouseLeave={() => setHoveredIndex(null)}
                       onClick={(e) => {
                         e.preventDefault();
                         onNavigate(item.id);
                       }}
-                      aria-current={isActive ? "page" : undefined}
+                      aria-current={isLockedActive ? "page" : undefined}
                     >
                       <span className="dock-icon">
                         <NavIcon id={item.id} />
                       </span>
                       <span className="dock-label">{item.label}</span>
-                      {isActive && <span className="dock-active-dot" aria-hidden="true"></span>}
+                      {isLockedActive && <span className="dock-active-dot" aria-hidden="true"></span>}
                     </a>
                   </li>
                 );
               })}
             </ul>
 
-            {/* Mobile Single-Slot Ferris Wheel */}
             <button
               type="button"
               className="ferris-wheel-trigger"
@@ -457,23 +641,37 @@
     }
 
     /* ==========================================================================
-       MACOS LIQUID QUICK LOOK MODAL (Zero Layout Shift / Scrollbar Preserved)
+       MODAL LIGHTBOX:
+       1. Certificates (from Cork Board) -> Framed Certificate Display
+       2. Designs (from Folders) -> Multi-Photo Folder Gallery Viewer
        ========================================================================== */
     function QuickLookModal({ preview, originRect, onClose }) {
       const [phase, setPhase] = useState("entering");
+      const [activeSlideIdx, setActiveSlideIdx] = useState(0);
+      const [brokenSlides, setBrokenSlides] = useState({});
 
       useEffect(() => {
         if (!preview) return;
+        setActiveSlideIdx(0);
+        setBrokenSlides({});
         setPhase("entering");
         const raf = requestAnimationFrame(() => {
           requestAnimationFrame(() => setPhase("open"));
         });
 
+        const slidesCount = preview.slides ? preview.slides.length : 0;
+
         const handleKeyDown = (e) => {
           if (e.key === "Escape") triggerClose();
+          if (preview.kind === "design" && slidesCount > 1) {
+            if (e.key === "ArrowRight") {
+              setActiveSlideIdx((prev) => (prev + 1) % slidesCount);
+            } else if (e.key === "ArrowLeft") {
+              setActiveSlideIdx((prev) => (prev - 1 + slidesCount) % slidesCount);
+            }
+          }
         };
 
-        // Prevent background scrolling WITHOUT removing the scrollbar (zero page jump)
         const preventScroll = (e) => {
           e.preventDefault();
         };
@@ -506,6 +704,11 @@
         originY = `${Math.round(originRect.top + originRect.height / 2)}px`;
       }
 
+      const isDesignFolder = preview.kind === "design";
+      const slides = normalizeDesignSlides(preview.slides || [], preview.title);
+      const currentSlide = slides[activeSlideIdx] || slides[0];
+      const hasValidCurrentImg = currentSlide && currentSlide.src && !brokenSlides[activeSlideIdx];
+
       return (
         <div
           className={`quicklook-backdrop is-${phase}`}
@@ -514,44 +717,464 @@
           aria-labelledby="quicklookTitle"
           onClick={triggerClose}
         >
-          <div
-            className={`quicklook-window is-${phase}`}
-            style={{ transformOrigin: `${originX} ${originY}` }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mac-titlebar">
-              <div className="mac-traffic-lights">
-                <button
-                  type="button"
-                  className="dot dot-red dot-close-btn"
-                  onClick={triggerClose}
-                  aria-label="Close preview"
-                  title="Close (Esc)"
-                ></button>
-                <span className="dot dot-yellow"></span>
-                <span className="dot dot-green"></span>
+          {isDesignFolder ? (
+            <div
+              className={`folder-gallery-modal is-${phase}`}
+              style={{ transformOrigin: `${originX} ${originY}` }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mac-titlebar">
+                <div className="mac-traffic-lights">
+                  <button
+                    type="button"
+                    className="dot dot-red dot-close-btn"
+                    onClick={triggerClose}
+                    aria-label="Close folder"
+                    title="Close (Esc)"
+                  ></button>
+                  <span className="dot dot-yellow"></span>
+                  <span className="dot dot-green"></span>
+                </div>
+                <div className="mac-window-title" id="quicklookTitle">
+                  {preview.title} — Folder ({activeSlideIdx + 1} / {slides.length})
+                </div>
+                <button type="button" className="quicklook-close-text" onClick={triggerClose}>
+                  Done
+                </button>
               </div>
-              <div className="mac-window-title" id="quicklookTitle">
-                Quick Look — {preview.title}
+
+              <div className="folder-gallery-body">
+                <div className="folder-stage-wrap">
+                  {slides.length > 1 && (
+                    <button
+                      type="button"
+                      className="gallery-nav-btn prev"
+                      onClick={() =>
+                        setActiveSlideIdx((prev) => (prev - 1 + slides.length) % slides.length)
+                      }
+                      aria-label="Previous image"
+                    >
+                      &#8249;
+                    </button>
+                  )}
+
+                  <div className="folder-stage-card">
+                    {hasValidCurrentImg ? (
+                      <img
+                        src={currentSlide.src}
+                        alt={currentSlide.label || preview.title}
+                        className="folder-stage-image"
+                        decoding="async"
+                        onError={() =>
+                          setBrokenSlides((prev) => ({ ...prev, [activeSlideIdx]: true }))
+                        }
+                      />
+                    ) : (
+                      <div
+                        className="folder-stage-placeholder"
+                        style={{
+                          background:
+                            (currentSlide && currentSlide.gradient) ||
+                            "linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)"
+                        }}
+                      >
+                        <span className="quicklook-pill">
+                          {(currentSlide && currentSlide.label) || "Design Preview"}
+                        </span>
+                        <h3>{preview.title}</h3>
+                        <p>{(currentSlide && currentSlide.caption) || preview.text}</p>
+                      </div>
+                    )}
+                  </div>
+
+                  {slides.length > 1 && (
+                    <button
+                      type="button"
+                      className="gallery-nav-btn next"
+                      onClick={() => setActiveSlideIdx((prev) => (prev + 1) % slides.length)}
+                      aria-label="Next image"
+                    >
+                      &#8250;
+                    </button>
+                  )}
+                </div>
+
+                {hasValidCurrentImg && (
+                  <div className="folder-slide-meta">
+                    <strong>{currentSlide.label}</strong>
+                    {currentSlide.caption && <span> — {currentSlide.caption}</span>}
+                  </div>
+                )}
+
+                {slides.length > 1 && (
+                  <div className="folder-thumbs-strip" role="tablist" aria-label="Folder images">
+                    {slides.map((slide, sIdx) => {
+                      const hasValidThumb = slide.src && !brokenSlides[sIdx];
+                      return (
+                        <button
+                          key={sIdx}
+                          type="button"
+                          role="tab"
+                          aria-selected={sIdx === activeSlideIdx}
+                          className={`folder-thumb-btn ${
+                            sIdx === activeSlideIdx ? "is-active" : ""
+                          }`}
+                          onClick={() => setActiveSlideIdx(sIdx)}
+                          title={slide.label || `Image ${slide.indexLabel}`}
+                        >
+                          {hasValidThumb ? (
+                            <img
+                              src={slide.src}
+                              alt={slide.label || `Slide ${slide.indexLabel}`}
+                              decoding="async"
+                              onError={() =>
+                                setBrokenSlides((prev) => ({ ...prev, [sIdx]: true }))
+                              }
+                            />
+                          ) : (
+                            <span
+                              className="folder-thumb-swatch"
+                              style={{ background: slide.gradient }}
+                            >
+                              {slide.indexLabel}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
-              <button type="button" className="quicklook-close-text" onClick={triggerClose}>
-                Done
+            </div>
+          ) : (
+            <div
+              className={`cert-frame-modal is-${phase}`}
+              style={{ transformOrigin: `${originX} ${originY}` }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="cert-frame-close-btn"
+                onClick={triggerClose}
+                aria-label="Close framed certificate"
+                title="Close (Esc)"
+              >
+                &times;
               </button>
+
+              <div className="cert-wood-frame">
+                <div className="cert-gold-fillet">
+                  <div className="cert-mat-board">
+                    <div className="cert-mat-inner-bevel">
+                      <img
+                        src={preview.src}
+                        alt={preview.title}
+                        className="cert-framed-image"
+                        decoding="async"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="cert-frame-plaque" id="quicklookTitle">
+                  <span className="cert-plaque-tag">{preview.tag}</span>
+                  <span className="cert-plaque-title">{preview.title}</span>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    /* ==========================================================================
+       DESIGN FOLDER CARD COMPONENT (Subtle Default Peek + Deeper Hover Fan)
+       ========================================================================== */
+    function DesignFolderCard({ design, isLaunching, onOpen }) {
+      const slides = normalizeDesignSlides(design.slides || [], design.title);
+      const primarySlide = slides[0] || {};
+      const secondarySlide = slides[1] || slides[0] || {};
+
+      const [primaryBroken, setPrimaryBroken] = useState(false);
+      const [secondaryBroken, setSecondaryBroken] = useState(false);
+
+      const showPrimaryImg = primarySlide.src && !primaryBroken;
+      const showSecondaryImg = secondarySlide.src && !secondaryBroken;
+
+      return (
+        <button
+          type="button"
+          className={`design-folder-item folder-${design.folderColor || "manila"} ${
+            isLaunching ? "is-liquid-launching" : ""
+          }`}
+          onClick={(e) => onOpen(design, "design", e)}
+          aria-haspopup="dialog"
+        >
+          {/* Back Flap & Top-Left Folder Tab */}
+          <div className="folder-back">
+            <span className="folder-top-tab"></span>
+          </div>
+
+          {/* Stacked Design Sheets Inside Folder */}
+          <div className="folder-peek-stack" aria-hidden="true">
+            <div
+              className="folder-peek-sheet sheet-back"
+              style={
+                !showSecondaryImg
+                  ? { background: secondarySlide.gradient || "linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)" }
+                  : undefined
+              }
+            >
+              {showSecondaryImg && (
+                <img
+                  src={secondarySlide.src}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  onError={() => setSecondaryBroken(true)}
+                />
+              )}
             </div>
 
-            <div className="quicklook-content">
-              {preview.src ? (
-                <img src={preview.src} alt={preview.title} className="quicklook-image" />
-              ) : (
-                <div className="quicklook-text-card" style={{ background: preview.gradient }}>
-                  <span className="quicklook-pill">Design Preview</span>
-                  <h3>{preview.title}</h3>
-                  <p>{preview.text}</p>
-                </div>
+            <div
+              className="folder-peek-sheet sheet-front"
+              style={
+                !showPrimaryImg
+                  ? { background: primarySlide.gradient || "linear-gradient(135deg, #FF9A9E 0%, #FECFEF 100%)" }
+                  : undefined
+              }
+            >
+              {showPrimaryImg && (
+                <img
+                  src={primarySlide.src}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  onError={() => setPrimaryBroken(true)}
+                />
               )}
             </div>
           </div>
-        </div>
+
+          {/* Front Pocket with White Stripe & Binder Clip Tab */}
+          <div className="folder-front">
+            <div className="folder-white-stripe"></div>
+            <span className="folder-clip-tab" aria-hidden="true"></span>
+
+            <div className="folder-front-info">
+              <div className="folder-pills-row">
+                <span className="folder-category-pill">{design.tag || "Design"}</span>
+                <span className="folder-count-pill">
+                  {slides.length} {slides.length === 1 ? "pic" : "pics"}
+                </span>
+              </div>
+              <span className="folder-cert-title">{design.title}</span>
+            </div>
+          </div>
+        </button>
+      );
+    }
+
+    /* ==========================================================================
+       INTERACTIVE iMAC MONITOR SHOWCASE (Forced Desktop Viewport + Bottom Dock)
+       ========================================================================== */
+    function ProjectsIMacShowcase({ projects, launchingCard, onMobileProjectLaunch }) {
+      const [activeIdx, setActiveIdx] = useState(0);
+      const [bouncingId, setBouncingId] = useState(null);
+      const [isFrameLoading, setIsFrameLoading] = useState(true);
+      const [frameScale, setFrameScale] = useState(1);
+      const [brokenIcons, setBrokenIcons] = useState({});
+      const viewportRef = useRef(null);
+
+      const DESKTOP_WIDTH = 1366;
+      const currentProj = projects[activeIdx] || projects[0];
+
+      // Force true desktop resolution (1366px) scaled cleanly into the iMac screen
+      useEffect(() => {
+        const updateScale = () => {
+          if (viewportRef.current) {
+            const width = viewportRef.current.clientWidth;
+            if (width > 0) {
+              setFrameScale(width / DESKTOP_WIDTH);
+            }
+          }
+        };
+
+        updateScale();
+        const observer = new ResizeObserver(updateScale);
+        if (viewportRef.current) {
+          observer.observe(viewportRef.current);
+        }
+        window.addEventListener("resize", updateScale);
+        return () => {
+          observer.disconnect();
+          window.removeEventListener("resize", updateScale);
+        };
+      }, []);
+
+      const handleSelectApp = (proj, idx) => {
+        setBouncingId(proj.id);
+        setTimeout(() => setBouncingId(null), 500);
+
+        if (idx !== activeIdx) {
+          setIsFrameLoading(true);
+          setActiveIdx(idx);
+        }
+      };
+
+      return (
+        <>
+          {/* DESKTOP VIEW: Interactive Apple iMac Monitor + External Bottom App Dock */}
+          <div className="imac-desktop-showcase">
+            <div className="imac-monitor-unit">
+              <div className="imac-bezel">
+                <span className="imac-webcam" aria-hidden="true"></span>
+
+                <div className="imac-screen">
+                  {/* macOS Top Menu Bar */}
+                  <div className="imac-os-menubar">
+                    <div className="imac-menubar-left">
+                      <span className="imac-apple-glyph">&#63743;</span>
+                      <strong>Yohari</strong>
+                      <span>{currentProj.title}</span>
+                    </div>
+                    <div className="imac-menubar-right">
+                      <span className="imac-live-badge">
+                        <span className="status-pulse"></span> Desktop View
+                      </span>
+                      <a
+                        href={currentProj.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="imac-open-tab-btn"
+                        title="Open in full browser tab"
+                      >
+                        <span>Full Tab</span>
+                        <ExternalArrowIcon />
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Interactive Forced-Desktop Website Viewport */}
+                  <div className="imac-viewport-area" ref={viewportRef}>
+                    {isFrameLoading && (
+                      <div className="imac-loading-overlay">
+                        <div className="imac-spinner"></div>
+                        <span>Loading {currentProj.title}...</span>
+                      </div>
+                    )}
+                    <iframe
+                      key={currentProj.url}
+                      src={currentProj.url}
+                      title={currentProj.title}
+                      className="imac-live-iframe"
+                      style={{
+                        width: `${DESKTOP_WIDTH}px`,
+                        height: `${100 / frameScale}%`,
+                        transform: `scale(${frameScale})`,
+                        transformOrigin: "top left"
+                      }}
+                      loading="lazy"
+                      onLoad={() => setIsFrameLoading(false)}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Silver Aluminum Chin */}
+              <div className="imac-chin">
+                <span className="imac-chin-dot" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            {/* Tapered Aluminum Stand Neck & Base Foot */}
+            <div className="imac-stand-neck" aria-hidden="true"></div>
+            <div className="imac-stand-foot" aria-hidden="true"></div>
+
+            {/* Scalable Project App Icons Placed Directly Under Monitor */}
+            <div className="imac-external-dock-wrap">
+              <div className="imac-external-dock" role="tablist" aria-label="Projects Dock">
+                {projects.map((proj, idx) => {
+                  const isActive = idx === activeIdx;
+                  const isBouncing = bouncingId === proj.id;
+                  const showApiIcon = proj.icon && !brokenIcons[proj.id];
+
+                  return (
+                    <button
+                      key={proj.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`imac-dock-app-btn ${isActive ? "is-active" : ""} ${
+                        isBouncing ? "is-bouncing" : ""
+                      }`}
+                      onClick={() => handleSelectApp(proj, idx)}
+                      aria-label={proj.title}
+                    >
+                      <span className="imac-dock-tooltip">{proj.title}</span>
+                      <span
+                        className="imac-app-squircle"
+                        style={{ background: proj.iconBg || proj.gradient }}
+                      >
+                        {showApiIcon ? (
+                          <img
+                            src={proj.icon}
+                            alt=""
+                            style={{ width: "25px", height: "25px", objectFit: "contain" }}
+                            onError={() =>
+                              setBrokenIcons((prev) => ({ ...prev, [proj.id]: true }))
+                            }
+                          />
+                        ) : (
+                          <ProjectAppIcon id={proj.id} />
+                        )}
+                      </span>
+                      <span className="imac-app-label">{proj.title}</span>
+                      <span className="imac-app-dot" aria-hidden="true"></span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Active Project Info Bar Below Dock */}
+            <div className="imac-active-caption">
+              <span className="project-tag imac-caption-pill">{currentProj.tag}</span>
+              <h3>{currentProj.title}</h3>
+              <p>{currentProj.description}</p>
+            </div>
+          </div>
+
+          {/* MOBILE VIEW: Original Bento Cards */}
+          <div className="projects-mobile-fallback">
+            <p className="safari-note">* Selecting a project opens the live site in a new tab.</p>
+            <div className="projects-bento-grid">
+              {projects.map((proj) => (
+                <a
+                  key={proj.title}
+                  href={proj.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`project-bento-card liquid-app-card ${
+                    launchingCard === proj.title ? "is-liquid-launching is-project-launch" : ""
+                  }`}
+                  onClick={(e) => onMobileProjectLaunch(proj, e)}
+                >
+                  <div className="project-card-header" style={{ background: proj.gradient }}>
+                    <span className="project-tag">{proj.tag}</span>
+                    <span className="project-arrow">
+                      <ExternalArrowIcon />
+                    </span>
+                  </div>
+                  <div className="project-card-body">
+                    <h3>{proj.title}</h3>
+                    <p>{proj.description}</p>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </>
       );
     }
 
@@ -562,11 +1185,35 @@
       const [activeSection, setActiveSection] = useState("home");
       const [previewState, setPreviewState] = useState({ item: null, originRect: null });
       const [launchingCard, setLaunchingCard] = useState(null);
-      const [roleIndex, setRoleIndex] = useState(0);
+      const isManualScrolling = useRef(false);
 
       useScrollReveal();
 
-      // Auto-collapse mobile browser search/address bar on initial load
+      // Auto-fit single-line Polaroid certificate titles on mobile so long titles shrink neatly
+      useEffect(() => {
+        const fitPolaroidTitles = () => {
+          const isMobile = window.matchMedia("(max-width: 768px)").matches;
+          const captions = document.querySelectorAll(".pinned-cert-caption h3");
+
+          captions.forEach((el) => {
+            if (!isMobile) {
+              el.style.fontSize = "";
+              return;
+            }
+            let size = 11; // 11px starting size on mobile
+            el.style.fontSize = `${size}px`;
+            while (el.scrollWidth > el.clientWidth && size > 7.5) {
+              size -= 0.5;
+              el.style.fontSize = `${size}px`;
+            }
+          });
+        };
+
+        fitPolaroidTitles();
+        window.addEventListener("resize", fitPolaroidTitles);
+        return () => window.removeEventListener("resize", fitPolaroidTitles);
+      }, []);
+
       useEffect(() => {
         const isMobile = window.matchMedia("(max-width: 768px)").matches;
         if (!isMobile) return;
@@ -585,20 +1232,16 @@
         };
       }, []);
 
-      // Subtle role cycle in hero
-      useEffect(() => {
-        const timer = setInterval(() => {
-          setRoleIndex((prev) => (prev + 1) % PORTFOLIO_DATA.profile.roles.length);
-        }, 2800);
-        return () => clearInterval(timer);
-      }, []);
-
-      // Smoothly track active section on scroll via requestAnimationFrame
       useEffect(() => {
         const sectionIds = PORTFOLIO_DATA.navItems.map((item) => item.id);
         let ticking = false;
 
         const updateActiveOnScroll = () => {
+          if (isManualScrolling.current) {
+            ticking = false;
+            return;
+          }
+
           const scrollPosition = window.scrollY + window.innerHeight * 0.35;
           let current = sectionIds[0];
 
@@ -627,25 +1270,27 @@
 
       const scrollToSection = (id) => {
         setActiveSection(id);
+        isManualScrolling.current = true;
         const target = document.getElementById(id);
         if (target) {
           target.scrollIntoView({ behavior: "smooth", block: "start" });
         }
+        setTimeout(() => {
+          isManualScrolling.current = false;
+        }, 850);
       };
 
-      // Liquid macOS app launch for Certificates & Designs
-      const handleLiquidPreview = (item, e) => {
+      const handleLiquidPreview = (item, kind, e) => {
         const cardEl = e.currentTarget;
         const rect = cardEl.getBoundingClientRect();
         setLaunchingCard(item.title);
 
         setTimeout(() => {
           setLaunchingCard(null);
-          setPreviewState({ item, originRect: rect });
+          setPreviewState({ item: { ...item, kind }, originRect: rect });
         }, 160);
       };
 
-      // Liquid macOS app launch for Live Projects
       const handleLiquidProjectLaunch = (proj, e) => {
         e.preventDefault();
         setLaunchingCard(proj.title);
@@ -665,18 +1310,19 @@
             <div className="blob blob-3"></div>
           </div>
 
-          {/* Floating Rounded Header (Full Dock on Desktop, Ferris Wheel on Mobile) */}
+          {/* Floating Rounded Header */}
           <FloatingDock activeSection={activeSection} onNavigate={scrollToSection} />
 
           <main className="desktop-workspace">
             {/* ================================================================
-                HERO SECTION (Hello, I'm Yohan. with animated color shift)
+                HERO SECTION
                 ================================================================ */}
             <section id="home" className="hero-section">
               <img
                 src={PORTFOLIO_DATA.profile.heroBg}
                 alt="Hero Background"
                 className="hero-bg"
+                fetchpriority="high"
               />
               <div className="hero-gradient-overlay"></div>
 
@@ -690,18 +1336,25 @@
                   <div className="hero-status-wrap">
                     <div className="hero-status-pill">
                       <span className="status-pulse"></span>
-                      <span>Available for Opportunities &bull; PUP-STC</span>
+                      <span>Available for Opportunities</span>
                     </div>
                   </div>
 
-                  <div className="hero-role-badges">
+                  <div className="hero-roles-wave" aria-label="Roles">
                     {PORTFOLIO_DATA.profile.roles.map((role, idx) => (
-                      <span
-                        key={role}
-                        className={`role-chip ${idx === roleIndex ? "is-highlighted" : ""}`}
-                      >
-                        {role}
-                      </span>
+                      <React.Fragment key={role}>
+                        <span
+                          className="role-wave-item"
+                          style={{ "--wave-delay": `${idx * 0.25}s` }}
+                        >
+                          {role}
+                        </span>
+                        {idx < PORTFOLIO_DATA.profile.roles.length - 1 && (
+                          <span className="role-wave-separator" aria-hidden="true">
+                            &bull;
+                          </span>
+                        )}
+                      </React.Fragment>
                     ))}
                   </div>
 
@@ -732,7 +1385,7 @@
             </section>
 
             {/* ================================================================
-                ABOUT SECTION (ID-style Photo, "Yohan" with quotes, Real Name Below)
+                ABOUT SECTION
                 ================================================================ */}
             <section id="about" className="workspace-section">
               <div className="section-container">
@@ -745,7 +1398,11 @@
                   <div className="about-grid">
                     <div className="about-avatar-card">
                       <div className="about-id-photo-frame">
-                        <img src={PORTFOLIO_DATA.profile.avatar} alt="John Gabriel S. Soldevilla" />
+                        <img
+                          src={PORTFOLIO_DATA.profile.avatar}
+                          alt="John Gabriel S. Soldevilla"
+                          decoding="async"
+                        />
                       </div>
                       <span className="about-alias-top">&ldquo;{PORTFOLIO_DATA.profile.alias}&rdquo;</span>
                       <h3 className="about-real-name">{PORTFOLIO_DATA.profile.name}</h3>
@@ -790,7 +1447,7 @@
             </section>
 
             {/* ================================================================
-                RÉSUMÉ SECTION (Education, Leadership & Certificates)
+                RÉSUMÉ SECTION
                 ================================================================ */}
             <section id="cv" className="workspace-section">
               <div className="section-container">
@@ -805,7 +1462,7 @@
                       {PORTFOLIO_DATA.education.map((edu) => (
                         <div key={edu.degree} className="edu-bento-card">
                           <div className="edu-logo-wrap">
-                            <img src={edu.logo} alt={edu.alt} />
+                            <img src={edu.logo} alt={edu.alt} loading="lazy" decoding="async" />
                           </div>
                           <div className="edu-details">
                             <span className="edu-year-pill">{edu.years}</span>
@@ -850,27 +1507,54 @@
                     </div>
                   </MacWindow>
 
+                  {/* Certificates Section — Large Cork Board with 3D Pushpins */}
                   <div id="certifications">
-                    <MacWindow title="Certificates — Quick Look Gallery" badge={`${PORTFOLIO_DATA.certificates.length} Items`}>
-                      <p className="safari-note">Click any card to open Quick Look preview.</p>
-                      <div className="cert-bento-grid">
-                        {PORTFOLIO_DATA.certificates.map((cert) => (
-                          <button
-                            key={cert.title}
-                            type="button"
-                            className={`cert-card-btn liquid-app-card ${
-                              launchingCard === cert.title ? "is-liquid-launching" : ""
-                            }`}
-                            onClick={(e) => handleLiquidPreview(cert, e)}
-                            aria-haspopup="dialog"
-                          >
-                            <div className="cert-card-top">
-                              <span className="cert-tag">{cert.tag}</span>
-                              <span className="cert-preview-label">Preview</span>
-                            </div>
-                            <span className="cert-card-title">{cert.title}</span>
-                          </button>
-                        ))}
+                    <MacWindow title="Certificates — Achievement Pinboard" badge={`${PORTFOLIO_DATA.certificates.length} Pinned`}>
+                      <div className="corkboard-frame">
+                        <span className="board-corner-pin top-left" aria-hidden="true"></span>
+                        <span className="board-corner-pin top-right" aria-hidden="true"></span>
+                        <span className="board-corner-pin bottom-left" aria-hidden="true"></span>
+                        <span className="board-corner-pin bottom-right" aria-hidden="true"></span>
+
+                        <div className="corkboard-surface">
+                          <div className="corkboard-certs-grid">
+                            {PORTFOLIO_DATA.certificates.map((cert) => (
+                              <button
+                                key={cert.title}
+                                type="button"
+                                style={{ "--pin-tilt": cert.tilt || "0deg" }}
+                                className={`pinned-cert-card liquid-app-card ${
+                                  launchingCard === cert.title ? "is-liquid-launching" : ""
+                                }`}
+                                onClick={(e) => handleLiquidPreview(cert, "cert", e)}
+                                aria-haspopup="dialog"
+                              >
+                                <span
+                                  className={`pushpin pushpin-${cert.pinColor || "red"}`}
+                                  aria-hidden="true"
+                                >
+                                  <span className="pushpin-head"></span>
+                                  <span className="pushpin-shadow"></span>
+                                </span>
+
+                                <div className="pinned-cert-paper">
+                                  <div className="pinned-cert-thumb">
+                                    <img
+                                      src={cert.src}
+                                      alt={cert.title}
+                                      loading="lazy"
+                                      decoding="async"
+                                    />
+                                    <span className="pinned-cert-tag">{cert.tag}</span>
+                                  </div>
+                                  <div className="pinned-cert-caption">
+                                    <h3>{cert.title}</h3>
+                                  </div>
+                                </div>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
                       </div>
                     </MacWindow>
                   </div>
@@ -879,7 +1563,7 @@
             </section>
 
             {/* ================================================================
-                SKILLS SECTION (3-Layer Opposing Marquee)
+                SKILLS SECTION
                 ================================================================ */}
             <section id="skills" className="workspace-section">
               <div className="section-container">
@@ -892,12 +1576,7 @@
                   <div className="skills-marquee-stack">
                     {PORTFOLIO_DATA.skills.map((group, idx) => {
                       const isReverse = idx % 2 === 1;
-                      const repeatedItems = [
-                        ...group.items,
-                        ...group.items,
-                        ...group.items,
-                        ...group.items
-                      ];
+                      const repeatedItems = [...group.items, ...group.items];
 
                       return (
                         <div key={group.category} className="skill-layer">
@@ -921,6 +1600,8 @@
                                     src={skill.icon}
                                     alt={`${skill.name} logo`}
                                     className="skill-spec-icon"
+                                    loading="lazy"
+                                    decoding="async"
                                   />
                                   <span className="skill-spec-name">{skill.name}</span>
                                 </div>
@@ -936,7 +1617,7 @@
             </section>
 
             {/* ================================================================
-                PORTFOLIO SECTION (Designs & Live Web Projects)
+                PORTFOLIO SECTION
                 ================================================================ */}
             <section id="portfolio" className="workspace-section">
               <div className="section-container">
@@ -945,59 +1626,28 @@
                   <h2 className="section-heading">Portfolio</h2>
                 </div>
 
-                {/* Designs Subsection */}
-                <MacWindow title="Designs — Figma & Visual Studio" badge="Preview" className="mb-window">
-                  <div className="designs-bento-grid">
+                {/* Designs Subsection — Tabbed Project Folders */}
+                <MacWindow title="Designs — Project Folders" badge={`${PORTFOLIO_DATA.designs.length} Folders`} className="mb-window">
+                  <p className="safari-note">Hover a project folder to peek further inside, or click to browse all images.</p>
+                  <div className="design-folders-grid">
                     {PORTFOLIO_DATA.designs.map((design, idx) => (
-                      <button
+                      <DesignFolderCard
                         key={idx}
-                        type="button"
-                        className={`design-bento-card liquid-app-card ${
-                          launchingCard === design.title ? "is-liquid-launching" : ""
-                        }`}
-                        onClick={(e) => handleLiquidPreview(design, e)}
-                        aria-haspopup="dialog"
-                      >
-                        <div className="design-gradient-banner" style={{ background: design.gradient }}>
-                          <span className="design-badge">{design.subtitle}</span>
-                        </div>
-                        <div className="design-card-info">
-                          <h3>{design.title}</h3>
-                          <p>Click to inspect preview</p>
-                        </div>
-                      </button>
+                        design={design}
+                        isLaunching={launchingCard === design.title}
+                        onOpen={handleLiquidPreview}
+                      />
                     ))}
                   </div>
                 </MacWindow>
 
-                {/* Live Projects Subsection */}
-                <MacWindow title="Projects — Safari Bookmarks" badge="Live Sites">
-                  <p className="safari-note">* Selecting a project opens the live site in a new tab.</p>
-                  <div className="projects-bento-grid">
-                    {PORTFOLIO_DATA.projects.map((proj) => (
-                      <a
-                        key={proj.title}
-                        href={proj.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`project-bento-card liquid-app-card ${
-                          launchingCard === proj.title ? "is-liquid-launching is-project-launch" : ""
-                        }`}
-                        onClick={(e) => handleLiquidProjectLaunch(proj, e)}
-                      >
-                        <div className="project-card-header" style={{ background: proj.gradient }}>
-                          <span className="project-tag">{proj.tag}</span>
-                          <span className="project-arrow">
-                            <ExternalArrowIcon />
-                          </span>
-                        </div>
-                        <div className="project-card-body">
-                          <h3>{proj.title}</h3>
-                          <p>{proj.description}</p>
-                        </div>
-                      </a>
-                    ))}
-                  </div>
+                {/* Live Projects Subsection — Interactive iMac Display (Desktop) / Bento Cards (Mobile) */}
+                <MacWindow title="Projects — Interactive Workstation" badge="Live Showcase">
+                  <ProjectsIMacShowcase
+                    projects={PORTFOLIO_DATA.projects}
+                    launchingCard={launchingCard}
+                    onMobileProjectLaunch={handleLiquidProjectLaunch}
+                  />
                 </MacWindow>
               </div>
             </section>
@@ -1033,12 +1683,14 @@
             </div>
           </footer>
 
-          {/* Liquid Genie Quick Look Lightbox Modal */}
-          <QuickLookModal
-            preview={previewState.item}
-            originRect={previewState.originRect}
-            onClose={() => setPreviewState({ item: null, originRect: null })}
-          />
+          {/* Framed Certificate & Multi-Photo Folder Gallery Modal */}
+          {previewState.item && (
+            <QuickLookModal
+              preview={previewState.item}
+              originRect={previewState.originRect}
+              onClose={() => setPreviewState({ item: null, originRect: null })}
+            />
+          )}
         </div>
       );
     }
