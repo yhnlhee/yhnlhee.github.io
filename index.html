@@ -3,7 +3,11 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f172a">
   <title>Yohan | Portfolio</title>
   <link rel="icon" type="image/x-icon" href="/assets/logo.png">
 
@@ -422,7 +426,7 @@
                 <div
                   className="ferris-wheel-drum"
                   style={{
-                    transform: `translate3d(0, -${activeIndex * 38}px, 0)`
+                    transform: `translate3d(0, -${activeIndex * 36}px, 0)`
                   }}
                 >
                   {navItems.map((item, idx) => {
@@ -452,7 +456,7 @@
       );
     }
 
-/* ==========================================================================
+    /* ==========================================================================
        MACOS LIQUID QUICK LOOK MODAL (Zero Layout Shift / Scrollbar Preserved)
        ========================================================================== */
     function QuickLookModal({ preview, originRect, onClose }) {
@@ -561,6 +565,25 @@
       const [roleIndex, setRoleIndex] = useState(0);
 
       useScrollReveal();
+
+      // Auto-collapse mobile browser search/address bar on initial load
+      useEffect(() => {
+        const isMobile = window.matchMedia("(max-width: 768px)").matches;
+        if (!isMobile) return;
+
+        const hideAddressBar = () => {
+          if (window.scrollY === 0) {
+            window.scrollTo(0, 1);
+          }
+        };
+
+        const timer = setTimeout(hideAddressBar, 120);
+        window.addEventListener("orientationchange", hideAddressBar);
+        return () => {
+          clearTimeout(timer);
+          window.removeEventListener("orientationchange", hideAddressBar);
+        };
+      }, []);
 
       // Subtle role cycle in hero
       useEffect(() => {
