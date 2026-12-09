@@ -642,7 +642,7 @@
 
     /* ==========================================================================
        MODAL LIGHTBOX:
-       1. Certificates (from Cork Board) -> Framed Certificate Display
+       1. Certificates (from Cork Board) -> Polaroid Certificate Display
        2. Designs (from Folders) -> Multi-Photo Folder Gallery Viewer
        ========================================================================== */
     function QuickLookModal({ preview, originRect, onClose }) {
@@ -848,37 +848,45 @@
             </div>
           ) : (
             <div
-              className={`cert-frame-modal is-${phase}`}
-              style={{ transformOrigin: `${originX} ${originY}` }}
+              className={`cert-polaroid-modal is-${phase}`}
+              style={{
+                transformOrigin: `${originX} ${originY}`,
+                "--modal-tilt": preview.tilt || "-1.2deg"
+              }}
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 className="cert-frame-close-btn"
                 onClick={triggerClose}
-                aria-label="Close framed certificate"
+                aria-label="Close Polaroid certificate"
                 title="Close (Esc)"
               >
                 &times;
               </button>
 
-              <div className="cert-wood-frame">
-                <div className="cert-gold-fillet">
-                  <div className="cert-mat-board">
-                    <div className="cert-mat-inner-bevel">
-                      <img
-                        src={preview.src}
-                        alt={preview.title}
-                        className="cert-framed-image"
-                        decoding="async"
-                      />
-                    </div>
-                  </div>
+              {/* 3D Pushpin matching the corkboard */}
+              <span
+                className={`pushpin pushpin-modal pushpin-${preview.pinColor || "red"}`}
+                aria-hidden="true"
+              >
+                <span className="pushpin-head"></span>
+                <span className="pushpin-shadow"></span>
+              </span>
+
+              <div className="cert-polaroid-paper">
+                <div className="cert-polaroid-photo">
+                  <img
+                    src={preview.src}
+                    alt={preview.title}
+                    className="cert-polaroid-image"
+                    decoding="async"
+                  />
+                  <span className="cert-polaroid-tag">{preview.tag}</span>
                 </div>
 
-                <div className="cert-frame-plaque" id="quicklookTitle">
-                  <span className="cert-plaque-tag">{preview.tag}</span>
-                  <span className="cert-plaque-title">{preview.title}</span>
+                <div className="cert-polaroid-caption" id="quicklookTitle">
+                  <h3>{preview.title}</h3>
                 </div>
               </div>
             </div>
@@ -1683,7 +1691,7 @@
             </div>
           </footer>
 
-          {/* Framed Certificate & Multi-Photo Folder Gallery Modal */}
+          {/* Polaroid Certificate & Multi-Photo Folder Gallery Modal */}
           {previewState.item && (
             <QuickLookModal
               preview={previewState.item}
