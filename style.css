@@ -1527,6 +1527,7 @@ button,
   animation: macSafariLaunchPulse 0.48s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
 }
 
+
 @keyframes macLiquidAppBounce {
   0% { transform: scale(0.95); }
   45% { transform: scale(1.035) translateY(-4px); }
