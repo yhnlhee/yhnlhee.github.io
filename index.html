@@ -245,6 +245,8 @@
           tag: "Product Showcase",
           description: "Interactive spatial computing showcase inspired by modern hardware storytelling.",
           url: "https://yhnlhee.github.io/avpshowcase/",
+          repoUrl: "https://github.com/yhnlhee/avpshowcase", // <-- Input your GitHub repo link here
+          gradient: "linear-gradient(135deg, #1e293b 0%, #3b82f6 100%)",
           icon: "https://www.apple.com/v/apple-vision-pro/l/images/overview/hero/hero__cvgr5aj1ttsi_large_2x.jpg"
         },
         {
@@ -253,6 +255,8 @@
           tag: "Travel & Culture",
           description: "Visual web experience highlighting Seoul's iconic landmark and scenery.",
           url: "https://yhnlhee.github.io/namsan/",
+          repoUrl: "https://github.com/yhnlhee/namsan", // <-- Input your GitHub repo link here
+          gradient: "linear-gradient(135deg, #0284c7 0%, #6366f1 100%)",
           icon: "https://upload.wikimedia.org/wikipedia/commons/0/09/Flag_of_South_Korea.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
         },
         {
@@ -261,6 +265,8 @@
           tag: "Digital Exhibition",
           description: "Curated digital gallery with smooth layouts and refined aesthetic presentation.",
           url: "https://yhnlhee.github.io/aurelianagallery/",
+          repoUrl: "https://github.com/yhnlhee/aurelianagallery", // <-- Input your GitHub repo link here
+          gradient: "linear-gradient(135deg, #7c3aed 0%, #ec4899 100%)",
           icon: "https://yhnlhee.github.io/aurelianagallery/logo/aurelianalogo.png"
         },
         {
@@ -269,6 +275,18 @@
           tag: "REST API Integration",
           description: "Dynamic character explorer powered by live API data fetching and filtering.",
           url: "https://yhnlhee.github.io/charactersapi/",
+          repoUrl: "https://github.com/yhnlhee/charactersapi", // <-- Input your GitHub repo link here
+          gradient: "linear-gradient(135deg, #059669 0%, #0d9488 100%)",
+          icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBbPMqM6KfcKpoutL-GDeQ5Gl58s8bLt6RyZrt8nQpWw&s"
+        },
+              {
+          id: "aureliana python",
+          title: "Aureliana Jewelry",
+          tag: "OOP Python Project",
+          description: "Object-oriented programming project simulating a jewelry store management system with classes and methods.",
+          url: "https://yhnlhee.github.io/charactersapi/",
+          repoUrl: "https://github.com/yhnlhee/charactersapi", // <-- Input your GitHub repo link here
+          gradient: "linear-gradient(135deg, #059669 0%, #0d9488 100%)",
           icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBbPMqM6KfcKpoutL-GDeQ5Gl58s8bLt6RyZrt8nQpWw&s"
         }
       ],
@@ -315,7 +333,7 @@
     }
 
     /* ==========================================================================
-       MINIMALIST VECTOR ICONS & PROJECT APP DOCK ICONS
+       MINIMALIST VECTOR ICONS
        ========================================================================== */
     function NavIcon({ id }) {
       const common = {
@@ -367,67 +385,11 @@
       }
     }
 
-    function ProjectAppIcon({ id }) {
-      const common = {
-        width: 24,
-        height: 24,
-        viewBox: "0 0 24 24",
-        fill: "none",
-        stroke: "#ffffff",
-        strokeWidth: 2,
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        "aria-hidden": "true"
-      };
-
-      switch (id) {
-        case "avp":
-          return (
-            <svg {...common}>
-              <path d="M2.5 11.5C2.5 8.8 5.5 7 12 7s9.5 1.8 9.5 4.5c0 2.5-1.5 4.5-4.3 4.5-2.1 0-3.2-1.4-5.2-1.4s-3.1 1.4-5.2 1.4c-2.8 0-4.3-2-4.3-4.5z" />
-              <path d="M6.5 11.5h11" opacity="0.65" />
-            </svg>
-          );
-        case "namsan":
-          return (
-            <svg {...common}>
-              <line x1="12" y1="2" x2="12" y2="6" />
-              <rect x="9" y="6" width="6" height="3.5" rx="1" />
-              <path d="M10.5 9.5v9.5M13.5 9.5v9.5" />
-              <path d="M6 21h12" />
-            </svg>
-          );
-        case "aureliana":
-          return (
-            <svg {...common}>
-              <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
-              <circle cx="9" cy="9.5" r="1.5" />
-              <path d="M4.5 17.5l4.8-4.8 3.2 3.2 3-3.5 4 5.1" />
-            </svg>
-          );
-        case "rickmorty":
-          return (
-            <svg {...common}>
-              <circle cx="12" cy="12" r="8.5" />
-              <path d="M12 6.5c3 0 5.5 2.5 5.5 5.5s-2.5 5.5-5.5 5.5-5.5-2.5-5.5-5.5" />
-              <circle cx="12" cy="12" r="2" />
-            </svg>
-          );
-        default:
-          return (
-            <svg {...common}>
-              <circle cx="12" cy="12" r="9" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-            </svg>
-          );
-      }
-    }
-
     function ExternalArrowIcon() {
       return (
         <svg
-          width="15"
-          height="15"
+          width="14"
+          height="14"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -438,6 +400,24 @@
         >
           <line x1="7" y1="17" x2="17" y2="7" />
           <polyline points="7 7 17 7 17 17" />
+        </svg>
+      );
+    }
+
+    function GitHubIcon() {
+      return (
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            fillRule="evenodd"
+            clipRule="evenodd"
+            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+          />
         </svg>
       );
     }
@@ -896,7 +876,7 @@
     }
 
     /* ==========================================================================
-       DESIGN FOLDER CARD COMPONENT (Subtle Default Peek + Deeper Hover Fan)
+       DESIGN FOLDER CARD COMPONENT
        ========================================================================== */
     function DesignFolderCard({ design, isLaunching, onOpen }) {
       const slides = normalizeDesignSlides(design.slides || [], design.title);
@@ -984,205 +964,81 @@
     }
 
     /* ==========================================================================
-       INTERACTIVE iMAC MONITOR SHOWCASE (Forced Desktop Viewport + Bottom Dock)
+       PROJECTS BENTO GRID (Unified Layout for Desktop & Mobile + 2 Buttons)
        ========================================================================== */
-    function ProjectsIMacShowcase({ projects, launchingCard, onMobileProjectLaunch }) {
-      const [activeIdx, setActiveIdx] = useState(0);
-      const [bouncingId, setBouncingId] = useState(null);
-      const [isFrameLoading, setIsFrameLoading] = useState(true);
-      const [frameScale, setFrameScale] = useState(1);
+    function ProjectsBentoSection({ projects, launchingCard, onProjectLaunch }) {
       const [brokenIcons, setBrokenIcons] = useState({});
-      const viewportRef = useRef(null);
-
-      const DESKTOP_WIDTH = 1366;
-      const currentProj = projects[activeIdx] || projects[0];
-
-      // Force true desktop resolution (1366px) scaled cleanly into the iMac screen
-      useEffect(() => {
-        const updateScale = () => {
-          if (viewportRef.current) {
-            const width = viewportRef.current.clientWidth;
-            if (width > 0) {
-              setFrameScale(width / DESKTOP_WIDTH);
-            }
-          }
-        };
-
-        updateScale();
-        const observer = new ResizeObserver(updateScale);
-        if (viewportRef.current) {
-          observer.observe(viewportRef.current);
-        }
-        window.addEventListener("resize", updateScale);
-        return () => {
-          observer.disconnect();
-          window.removeEventListener("resize", updateScale);
-        };
-      }, []);
-
-      const handleSelectApp = (proj, idx) => {
-        setBouncingId(proj.id);
-        setTimeout(() => setBouncingId(null), 500);
-
-        if (idx !== activeIdx) {
-          setIsFrameLoading(true);
-          setActiveIdx(idx);
-        }
-      };
 
       return (
-        <>
-          {/* DESKTOP VIEW: Interactive Apple iMac Monitor + External Bottom App Dock */}
-          <div className="imac-desktop-showcase">
-            <div className="imac-monitor-unit">
-              <div className="imac-bezel">
-                <span className="imac-webcam" aria-hidden="true"></span>
+        <div>
+          <p className="safari-note">
+            * Use the buttons below each project to launch the live site or view the GitHub repository documentation.
+          </p>
+          <div className="projects-bento-grid">
+            {projects.map((proj) => {
+              const showProjectIcon = proj.icon && !brokenIcons[proj.id];
 
-                <div className="imac-screen">
-                  {/* macOS Top Menu Bar */}
-                  <div className="imac-os-menubar">
-                    <div className="imac-menubar-left">
-                      <span className="imac-apple-glyph">&#63743;</span>
-                      <strong>Yohari</strong>
-                      <span>{currentProj.title}</span>
-                    </div>
-                    <div className="imac-menubar-right">
-                      <span className="imac-live-badge">
-                        <span className="status-pulse"></span> Desktop View
-                      </span>
-                      <a
-                        href={currentProj.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="imac-open-tab-btn"
-                        title="Open in full browser tab"
-                      >
-                        <span>Full Tab</span>
-                        <ExternalArrowIcon />
-                      </a>
-                    </div>
-                  </div>
-
-                  {/* Interactive Forced-Desktop Website Viewport */}
-                  <div className="imac-viewport-area" ref={viewportRef}>
-                    {isFrameLoading && (
-                      <div className="imac-loading-overlay">
-                        <div className="imac-spinner"></div>
-                        <span>Loading {currentProj.title}...</span>
-                      </div>
-                    )}
-                    <iframe
-                      key={currentProj.url}
-                      src={currentProj.url}
-                      title={currentProj.title}
-                      className="imac-live-iframe"
-                      style={{
-                        width: `${DESKTOP_WIDTH}px`,
-                        height: `${100 / frameScale}%`,
-                        transform: `scale(${frameScale})`,
-                        transformOrigin: "top left"
-                      }}
-                      loading="lazy"
-                      onLoad={() => setIsFrameLoading(false)}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Silver Aluminum Chin */}
-              <div className="imac-chin">
-                <span className="imac-chin-dot" aria-hidden="true"></span>
-              </div>
-            </div>
-
-            {/* Tapered Aluminum Stand Neck & Base Foot */}
-            <div className="imac-stand-neck" aria-hidden="true"></div>
-            <div className="imac-stand-foot" aria-hidden="true"></div>
-
-            {/* Scalable Project App Icons Placed Directly Under Monitor */}
-            <div className="imac-external-dock-wrap">
-              <div className="imac-external-dock" role="tablist" aria-label="Projects Dock">
-                {projects.map((proj, idx) => {
-                  const isActive = idx === activeIdx;
-                  const isBouncing = bouncingId === proj.id;
-                  const showApiIcon = proj.icon && !brokenIcons[proj.id];
-
-                  return (
-                    <button
-                      key={proj.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`imac-dock-app-btn ${isActive ? "is-active" : ""} ${
-                        isBouncing ? "is-bouncing" : ""
-                      }`}
-                      onClick={() => handleSelectApp(proj, idx)}
-                      aria-label={proj.title}
-                    >
-                      <span className="imac-dock-tooltip">{proj.title}</span>
-                      <span
-                        className="imac-app-squircle"
-                        style={{ background: proj.iconBg || proj.gradient }}
-                      >
-                        {showApiIcon ? (
-                          <img
-                            src={proj.icon}
-                            alt=""
-                            style={{ width: "25px", height: "25px", objectFit: "contain" }}
-                            onError={() =>
-                              setBrokenIcons((prev) => ({ ...prev, [proj.id]: true }))
-                            }
-                          />
-                        ) : (
-                          <ProjectAppIcon id={proj.id} />
-                        )}
-                      </span>
-                      <span className="imac-app-label">{proj.title}</span>
-                      <span className="imac-app-dot" aria-hidden="true"></span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Active Project Info Bar Below Dock */}
-            <div className="imac-active-caption">
-              <span className="project-tag imac-caption-pill">{currentProj.tag}</span>
-              <h3>{currentProj.title}</h3>
-              <p>{currentProj.description}</p>
-            </div>
-          </div>
-
-          {/* MOBILE VIEW: Original Bento Cards */}
-          <div className="projects-mobile-fallback">
-            <p className="safari-note">* Selecting a project opens the live site in a new tab.</p>
-            <div className="projects-bento-grid">
-              {projects.map((proj) => (
-                <a
-                  key={proj.title}
-                  href={proj.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+              return (
+                <article
+                  key={proj.id || proj.title}
                   className={`project-bento-card liquid-app-card ${
                     launchingCard === proj.title ? "is-liquid-launching is-project-launch" : ""
                   }`}
-                  onClick={(e) => onMobileProjectLaunch(proj, e)}
                 >
-                  <div className="project-card-header" style={{ background: proj.gradient }}>
+                  <div
+                    className="project-card-header"
+                    style={{
+                      background:
+                        proj.gradient || "linear-gradient(135deg, #0071e3 0%, #4f46e5 100%)"
+                    }}
+                  >
                     <span className="project-tag">{proj.tag}</span>
-                    <span className="project-arrow">
-                      <ExternalArrowIcon />
-                    </span>
+                    {showProjectIcon && (
+                      <span className="project-header-icon">
+                        <img
+                          src={proj.icon}
+                          alt={`${proj.title} icon`}
+                          onError={() =>
+                            setBrokenIcons((prev) => ({ ...prev, [proj.id]: true }))
+                          }
+                        />
+                      </span>
+                    )}
                   </div>
+
                   <div className="project-card-body">
                     <h3>{proj.title}</h3>
                     <p>{proj.description}</p>
+
+                    <div className="project-card-actions">
+                      <a
+                        href={proj.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-btn project-btn-primary"
+                        onClick={(e) => onProjectLaunch(proj.title, proj.url, e)}
+                      >
+                        <span>View Project</span>
+                        <ExternalArrowIcon />
+                      </a>
+
+                      <a
+                        href={proj.repoUrl || "#"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-btn project-btn-secondary"
+                        onClick={(e) => onProjectLaunch(proj.title, proj.repoUrl, e)}
+                      >
+                        <GitHubIcon />
+                        <span>View Documentation</span>
+                      </a>
+                    </div>
                   </div>
-                </a>
-              ))}
-            </div>
+                </article>
+              );
+            })}
           </div>
-        </>
+        </div>
       );
     }
 
@@ -1197,7 +1053,7 @@
 
       useScrollReveal();
 
-      // Auto-fit single-line Polaroid certificate titles on mobile so long titles shrink neatly
+      // Auto-fit single-line Polaroid certificate titles on mobile
       useEffect(() => {
         const fitPolaroidTitles = () => {
           const isMobile = window.matchMedia("(max-width: 768px)").matches;
@@ -1208,7 +1064,7 @@
               el.style.fontSize = "";
               return;
             }
-            let size = 11; // 11px starting size on mobile
+            let size = 11;
             el.style.fontSize = `${size}px`;
             while (el.scrollWidth > el.clientWidth && size > 7.5) {
               size -= 0.5;
@@ -1299,13 +1155,14 @@
         }, 160);
       };
 
-      const handleLiquidProjectLaunch = (proj, e) => {
+      const handleLiquidProjectLaunch = (cardTitle, targetUrl, e) => {
         e.preventDefault();
-        setLaunchingCard(proj.title);
+        if (!targetUrl || targetUrl === "#") return;
+        setLaunchingCard(cardTitle);
 
         setTimeout(() => {
           setLaunchingCard(null);
-          window.open(proj.url, "_blank", "noopener,noreferrer");
+          window.open(targetUrl, "_blank", "noopener,noreferrer");
         }, 260);
       };
 
@@ -1649,12 +1506,12 @@
                   </div>
                 </MacWindow>
 
-                {/* Live Projects Subsection — Interactive iMac Display (Desktop) / Bento Cards (Mobile) */}
-                <MacWindow title="Projects — Interactive Workstation" badge="Live Showcase">
-                  <ProjectsIMacShowcase
+                {/* Live Projects Subsection — Unified Bento Grid Cards */}
+                <MacWindow title="Projects — Web & App Builds" badge={`${PORTFOLIO_DATA.projects.length} Projects`}>
+                  <ProjectsBentoSection
                     projects={PORTFOLIO_DATA.projects}
                     launchingCard={launchingCard}
-                    onMobileProjectLaunch={handleLiquidProjectLaunch}
+                    onProjectLaunch={handleLiquidProjectLaunch}
                   />
                 </MacWindow>
               </div>
