@@ -62,6 +62,10 @@ button,
 .pinned-cert-card,
 .design-folder-item,
 .project-bento-card,
+.tcg-id-card,
+.tcg-side-nav-btn,
+.tcg-dot-btn,
+.project-modal-close-btn,
 .imac-dock-app-btn,
 .imac-open-tab-btn,
 .cert-frame-close-btn,
@@ -1244,20 +1248,20 @@ button,
 }
 
 /* ==========================================================================
-10. PORTFOLIO — DESIGNS TABBED FOLDERS (Subtle Default Peek + Deeper Hover Fan)
+10. PORTFOLIO — DESIGNS TABBED FOLDERS (Modern Pocket + Clip + Original Colors)
    ========================================================================== */
 .design-folders-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 36px 24px;
-  padding-top: 26px;
+  padding-top: 24px;
 }
 
 .design-folder-item {
   position: relative;
   display: block;
   width: 100%;
-  height: 196px;
+  height: 256px;
   padding: 0;
   border: none;
   background: transparent;
@@ -1270,14 +1274,14 @@ button,
 }
 
 .design-folder-item:active {
-  transform: scale(0.95);
+  transform: scale(0.96);
 }
 
 .design-folder-item.is-liquid-launching {
   animation: macLiquidAppBounce 0.46s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
 }
 
-/* Folder Color Themes */
+/* Original Folder Color Themes (Preserved) */
 .design-folder-item.folder-manila {
   --folder-main: #e2c871;
   --folder-back: #cfb256;
@@ -1314,46 +1318,46 @@ button,
   --folder-clip: #589327;
 }
 
-/* Back Flap + Top-Left Folder Tab */
+/* Back Flap + Smooth Top-Left Folder Tab */
 .folder-back {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 162px;
+  height: 224px;
   background: var(--folder-back);
-  border-radius: 0 16px 16px 16px;
-  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+  border-radius: 0 22px 22px 22px;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
   z-index: 1;
 }
 
 .folder-top-tab {
   position: absolute;
-  top: -15px;
+  top: -20px;
   left: 0;
-  width: 42%;
-  height: 17px;
+  width: 38%;
+  height: 22px;
   background: var(--folder-back);
-  border-radius: 10px 12px 0 0;
+  border-radius: 14px 16px 0 0;
 }
 
 .folder-top-tab::after {
   content: "";
   position: absolute;
-  right: -10px;
+  right: -14px;
   bottom: 0;
-  width: 12px;
-  height: 12px;
-  background: radial-gradient(circle at 100% 0%, transparent 11px, var(--folder-back) 12px);
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle at 100% 0%, transparent 15px, var(--folder-back) 16px);
 }
 
-/* Stacked Design Sheets Inside Folder */
+/* White-Bordered Stacked Cards Inside Folder */
 .folder-peek-stack {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 24px;
-  height: 138px;
+  left: 16px;
+  right: 16px;
+  bottom: 44px;
+  height: 164px;
   z-index: 2;
   pointer-events: none;
 }
@@ -1361,14 +1365,14 @@ button,
 .folder-peek-sheet {
   position: absolute;
   inset: 0;
-  border-radius: 10px;
-  padding: 5px;
+  border-radius: 14px;
+  padding: 4px;
   background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
   overflow: hidden;
   transition:
-    transform 0.4s cubic-bezier(0.22, 1.35, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1.35, 0.36, 1),
     box-shadow 0.35s ease;
 }
 
@@ -1376,33 +1380,33 @@ button,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 10px;
   display: block;
 }
 
-/* Subtle default peek above the front pocket */
+/* Default Subtle Fanned Peek */
 .folder-peek-sheet.sheet-back {
-  transform: translateY(-10px) translateX(4px) rotate(1.6deg) scale(0.96);
-  opacity: 0.94;
+  transform: translateY(-6px) translateX(6px) rotate(3deg) scale(0.96);
+  opacity: 0.95;
 }
 
 .folder-peek-sheet.sheet-front {
-  transform: translateY(-16px) rotate(-1deg);
+  transform: translateY(-10px) translateX(-2px) rotate(-1.5deg);
 }
 
-/* Deeper fan & lift on hover */
+/* Hover Lift & Fan */
 .design-folder-item:hover .folder-peek-sheet.sheet-front,
 .design-folder-item:focus-visible .folder-peek-sheet.sheet-front {
-  transform: translateY(-46px) rotate(-2.8deg);
-  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.24);
+  transform: translateY(-38px) translateX(-4px) rotate(-3deg);
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.22);
 }
 
 .design-folder-item:hover .folder-peek-sheet.sheet-back,
 .design-folder-item:focus-visible .folder-peek-sheet.sheet-back {
-  transform: translateY(-34px) translateX(12px) rotate(3.8deg) scale(0.97);
+  transform: translateY(-28px) translateX(12px) rotate(5deg) scale(0.97);
 }
 
-/* Front Folder Pocket */
+/* Clean Front Folder Pocket + Clip Tab */
 .folder-front {
   position: absolute;
   left: 0;
@@ -1410,15 +1414,15 @@ button,
   bottom: 0;
   height: 146px;
   background: var(--folder-main);
-  border-radius: 16px;
-  padding: 24px 16px 16px;
+  border-radius: 18px 18px 22px 22px;
+  padding: 24px 22px 20px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: space-between;
   z-index: 3;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 -2px 8px rgba(0, 0, 0, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+    0 -4px 12px rgba(0, 0, 0, 0.08),
     0 12px 24px rgba(15, 23, 42, 0.1);
   transform-origin: bottom center;
   transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1426,73 +1430,43 @@ button,
 
 .design-folder-item:hover .folder-front,
 .design-folder-item:focus-visible .folder-front {
-  transform: perspective(600px) rotateX(-11deg);
+  transform: perspective(650px) rotateX(-10deg);
 }
 
 .folder-white-stripe {
-  position: absolute;
-  top: 12px;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.88);
+  display: none;
 }
 
 .folder-clip-tab {
   position: absolute;
-  top: -5px;
+  top: -6px;
   right: 24px;
   width: 24px;
   height: 40px;
   background: var(--folder-clip);
-  border-radius: 5px;
+  border-radius: 6px;
+  z-index: 4;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 3px 6px rgba(0, 0, 0, 0.18);
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 4px 8px rgba(0, 0, 0, 0.18);
 }
 
 .folder-front-info {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.folder-pills-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.folder-category-pill,
-.folder-count-pill {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  padding: 2px 9px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.9);
-  color: #1d1d1f;
-  white-space: nowrap;
-}
-
-.folder-count-pill {
-  background: rgba(15, 23, 42, 0.16);
-  color: #ffffff;
-}
-
-.design-folder-item.folder-manila .folder-count-pill,
-.design-folder-item.folder-yellow .folder-count-pill {
-  background: rgba(43, 34, 7, 0.14);
-  color: #2b2207;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  height: 100%;
+  gap: 10px;
 }
 
 .folder-cert-title {
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.28;
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  padding-right: 34px;
   color: #ffffff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
 }
 
 .design-folder-item.folder-manila .folder-cert-title,
@@ -1501,8 +1475,40 @@ button,
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
+.folder-pills-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.folder-category-pill,
+.folder-count-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.92);
+  color: #1d1d1f;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.folder-count-pill {
+  background: rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.design-folder-item.folder-manila .folder-count-pill,
+.design-folder-item.folder-yellow .folder-count-pill {
+  background: rgba(43, 34, 7, 0.14);
+  color: #2b2207;
+}
+
 /* ==========================================================================
-11. PROJECTS — UNIFIED BENTO GRID CARDS & ACTION BUTTONS
+11. PROJECTS — COLLECTIBLE ID / TRADING CARD DECK (WEB/TABLET) & BENTO (MOBILE)
    ========================================================================== */
 .liquid-app-card {
   position: relative;
@@ -1541,6 +1547,305 @@ button,
   margin-bottom: 18px;
 }
 
+/* Desktop & Tablet Looped Trading / ID Card Deck */
+.projects-deck-desktop-view {
+  display: block;
+}
+
+.projects-mobile-view {
+  display: none;
+}
+
+.tcg-deck-carousel-wrapper {
+  position: relative;
+  width: 100%;
+  height: 410px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 10px 0;
+}
+
+.tcg-deck-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Side Loop Buttons */
+.tcg-side-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: rgba(28, 30, 38, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #ffffff;
+  font-size: 1.85rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+  z-index: 45;
+  transition: transform 0.22s cubic-bezier(0.22, 1.35, 0.36, 1), background 0.2s ease;
+}
+
+.tcg-side-nav-btn:hover {
+  background: #0071e3;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.tcg-side-nav-btn:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.tcg-side-nav-btn.prev {
+  left: 12px;
+}
+
+.tcg-side-nav-btn.next {
+  right: 12px;
+}
+
+/* Collectible Trading Card / ID Card */
+.tcg-id-card {
+  position: absolute;
+  width: 256px;
+  height: 364px;
+  padding: 9px;
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: var(--tcg-bg, linear-gradient(135deg, #0071e3 0%, #4f46e5 100%));
+  box-shadow:
+    0 20px 44px rgba(15, 23, 42, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  text-align: left;
+  font-family: var(--font-sans);
+  cursor: var(--cursor-apple-pointer);
+  will-change: transform, opacity;
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1.25, 0.36, 1),
+    opacity 0.38s ease,
+    box-shadow 0.35s ease;
+}
+
+.tcg-id-card.is-center-card:hover {
+  box-shadow:
+    0 28px 58px rgba(15, 23, 42, 0.38),
+    0 0 0 3px rgba(255, 255, 255, 0.75);
+}
+
+.tcg-id-card.is-side-card:hover {
+  filter: brightness(1.06);
+}
+
+.tcg-id-card.is-liquid-launching {
+  animation: macLiquidAppBounce 0.46s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+}
+
+.tcg-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 13px;
+  padding: 11px;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(15, 23, 42, 0.25) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.tcg-holo-foil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.05) 35%,
+    rgba(125, 211, 252, 0.16) 65%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tcg-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  position: relative;
+  z-index: 2;
+}
+
+.tcg-card-tag {
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.92);
+  color: #1d1d1f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 175px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.tcg-card-no {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.42);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ID Photo / Logo Frame inside Trading Card */
+.tcg-id-photo-box {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 158px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 2px 8px rgba(15, 23, 42, 0.1),
+    0 6px 14px rgba(15, 23, 42, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.tcg-id-photo-box img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.12));
+}
+
+.tcg-fallback-initial {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #1d1d1f;
+}
+
+/* Description / Stats Box at bottom of Trading Card */
+.tcg-card-body-box {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 11px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 5px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+
+.tcg-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.tcg-card-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #1d1d1f;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tcg-card-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex-shrink: 0;
+}
+
+.tcg-card-desc {
+  font-size: 0.74rem;
+  color: #3f3f46;
+  line-height: 1.42;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Footer Controls (Counter + Quick Dots) */
+.tcg-deck-footer-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tcg-deck-counter {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+}
+
+.tcg-deck-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tcg-dot-btn {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(15, 23, 42, 0.22);
+  padding: 0;
+  transition: transform 0.2s ease, background 0.2s ease, width 0.25s ease;
+}
+
+.tcg-dot-btn.is-active {
+  width: 22px;
+  border-radius: var(--radius-pill);
+  background: #0071e3;
+}
+
+/* Bento Grid Cards (Used on Mobile View) */
 .projects-bento-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1676,7 +1981,10 @@ button,
 }
 
 /* ==========================================================================
-12. POLAROID CERTIFICATE MODAL & FIXED-SIZE FOLDER GALLERY MODAL
+12. QUICKLOOK MODALS:
+    - Center Trading / ID Card Project Popup
+    - Fixed-Size Folder Gallery Modal
+    - Polaroid Certificate Modal
    ========================================================================== */
 .quicklook-backdrop {
   position: fixed;
@@ -1707,6 +2015,189 @@ button,
   -webkit-backdrop-filter: blur(0px);
 }
 
+/* Center Project Trading / ID Card Popup Modal */
+.project-tcg-modal {
+  position: relative;
+  width: min(390px, 92vw);
+  padding: 12px;
+  border-radius: 26px;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  background: var(--tcg-bg, linear-gradient(135deg, #0071e3 0%, #4f46e5 100%));
+  box-shadow: 0 34px 86px rgba(15, 23, 42, 0.55);
+  will-change: transform, opacity, filter;
+  opacity: 0;
+  filter: blur(8px);
+  transform: scale(0.24);
+  transition:
+    transform 0.48s cubic-bezier(0.18, 1.24, 0.32, 1),
+    opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.34s ease;
+}
+
+.project-tcg-modal.is-open {
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1);
+}
+
+.project-tcg-modal.is-closing {
+  opacity: 0;
+  filter: blur(8px);
+  transform: scale(0.24);
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.24s ease,
+    filter 0.24s ease;
+}
+
+.project-modal-close-btn {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: #1d1d1f;
+  color: #ffffff;
+  font-size: 1.25rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+  z-index: 15;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.project-modal-close-btn:hover {
+  background: #ef4444;
+  transform: scale(1.1);
+}
+
+.tcg-modal-frame {
+  position: relative;
+  border-radius: 17px;
+  padding: 14px;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(15, 23, 42, 0.28) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.tcg-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.tcg-tag-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.94);
+  color: #1d1d1f;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.tcg-id-serial {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.45);
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tcg-modal-id-window {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 200px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 2px 10px rgba(15, 23, 42, 0.1),
+    0 8px 20px rgba(15, 23, 42, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.tcg-modal-id-window img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.tcg-modal-info-panel {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+}
+
+.tcg-modal-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.tcg-modal-title-row h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #1d1d1f;
+  letter-spacing: -0.02em;
+}
+
+.tcg-verified-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.65);
+  flex-shrink: 0;
+}
+
+.tcg-modal-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+.project-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Folder Gallery Modal */
 .folder-gallery-modal {
   width: min(860px, 100%);
   height: min(640px, 88dvh);
@@ -2004,7 +2495,6 @@ button,
   transform: scale(1.1);
 }
 
-/* Larger 3D Pushpin on top center of the Polaroid popup */
 .pushpin.pushpin-modal {
   top: -15px;
   width: 30px;
@@ -2160,6 +2650,21 @@ button,
 /* ==========================================================================
 14. RESPONSIVE BREAKPOINTS
    ========================================================================== */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .tcg-deck-carousel-wrapper {
+    height: 380px;
+  }
+
+  .tcg-id-card {
+    width: 230px;
+    height: 332px;
+  }
+
+  .tcg-id-photo-box {
+    height: 138px;
+  }
+}
+
 @media (max-width: 900px) {
   .about-grid {
     grid-template-columns: 1fr;
@@ -2186,17 +2691,108 @@ button,
 }
 
 @media (max-width: 768px) {
-  /* Switch Projects back to clean Bento Cards on Mobile */
-  .imac-desktop-showcase {
+  /* Hide Desktop/Tablet Trading Card Deck on Mobile & Show Unchanged Bento Grid */
+  .projects-deck-desktop-view {
     display: none;
   }
 
-  .projects-mobile-fallback {
+  .projects-mobile-view {
     display: block;
   }
 
   .folder-gallery-modal .mac-traffic-lights {
     display: none;
+  }
+
+  /* Design Folders Mobile — Matching Pocket Silhouette + Clip */
+  .design-folders-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+    padding-top: 20px;
+  }
+
+  .design-folder-item {
+    height: 186px;
+  }
+
+  .folder-back {
+    height: 162px;
+    border-radius: 0 16px 16px 16px;
+  }
+
+  .folder-top-tab {
+    top: -14px;
+    width: 40%;
+    height: 16px;
+    border-radius: 10px 12px 0 0;
+  }
+
+  .folder-top-tab::after {
+    right: -10px;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle at 100% 0%, transparent 11px, var(--folder-back) 12px);
+  }
+
+  .folder-peek-stack {
+    left: 10px;
+    right: 10px;
+    bottom: 32px;
+    height: 118px;
+  }
+
+  .folder-peek-sheet {
+    border-radius: 10px;
+    padding: 3px;
+  }
+
+  .folder-peek-sheet img {
+    border-radius: 7px;
+  }
+
+  .folder-peek-sheet.sheet-back {
+    transform: translateY(-4px) translateX(4px) rotate(2.5deg) scale(0.96);
+  }
+
+  .folder-peek-sheet.sheet-front {
+    transform: translateY(-8px) translateX(-1px) rotate(-1.5deg);
+  }
+
+  .folder-front {
+    height: 106px;
+    border-radius: 14px 14px 16px 16px;
+    padding: 16px 14px 14px;
+  }
+
+  .folder-clip-tab {
+    top: -4px;
+    right: 14px;
+    width: 17px;
+    height: 28px;
+    border-radius: 4px;
+  }
+
+  .folder-front-info {
+    gap: 6px;
+  }
+
+  .folder-cert-title {
+    font-size: 0.98rem;
+    line-height: 1.2;
+    padding-right: 22px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .folder-pills-row {
+    gap: 4px;
+  }
+
+  .folder-category-pill,
+  .folder-count-pill {
+    font-size: 0.6rem;
+    padding: 2.5px 8px;
   }
 
   .hero-section {

@@ -239,13 +239,12 @@
         }
       ],
       projects: [
-                {
+        {
           id: "Bananaq",
           title: "BananaQ",
           tag: "Group Collaboration Project",
           description: "BananaQ: Banana leaf disease detection and recommendation application.",
-          // url: "https://yhnlhee.github.io/charactersapi/",
-          repoUrl: "https://github.com/valleriavn/BananaQ", // <-- Input your GitHub repo link here
+          repoUrl: "https://github.com/valleriavn/BananaQ",
           gradient: "linear-gradient(135deg, #d97706 0%, #22c55e 100%)",
           icon: "/assets/BananaQ/logo.png"
         },
@@ -254,8 +253,7 @@
           title: "Airlyft",
           tag: "Group Collaboration Project",
           description: "Airlyft: Private aircraft booking platform.",
-          // url: "https://yhnlhee.github.io/charactersapi/",
-          repoUrl: "https://github.com/valleriavn/airlyft", // <-- Input your GitHub repo link here
+          repoUrl: "https://github.com/valleriavn/airlyft",
           gradient: "linear-gradient(135deg, #0369a1 0%, #38bdf8 100%)",
           icon: "https://github.com/valleriavn/airlyft/blob/main/assets/img/icon.png?raw=true"
         },
@@ -264,8 +262,7 @@
           title: "Aureliana Jewelry",
           tag: "OOP Python Project",
           description: "Object-oriented programming project simulating a jewelry store management system with classes and methods.",
-          // url: "https://yhnlhee.github.io/charactersapi/",
-          repoUrl: "https://github.com/yhnlhee/aureliana-jewelry", // <-- Input your GitHub repo link here
+          repoUrl: "https://github.com/yhnlhee/aureliana-jewelry",
           gradient: "linear-gradient(135deg, #b45309 0%, #eab308 100%)",
           icon: "https://yhnlhee.github.io/aurelianagallery/logo/aurelianalogo.png"
         },
@@ -275,7 +272,7 @@
           tag: "Product Showcase",
           description: "Interactive spatial computing showcase inspired by modern hardware storytelling.",
           url: "https://yhnlhee.github.io/avpshowcase/",
-          repoUrl: "https://github.com/yhnlhee/avpshowcase", // <-- Input your GitHub repo link here
+          repoUrl: "https://github.com/yhnlhee/avpshowcase",
           gradient: "linear-gradient(135deg, #0f172a 0%, #2563eb 100%)",
           icon: "https://www.apple.com/v/apple-vision-pro/l/images/overview/hero/hero__cvgr5aj1ttsi_large_2x.jpg"
         },
@@ -285,7 +282,7 @@
           tag: "Travel & Culture",
           description: "Visual web experience highlighting Seoul's iconic landmark and scenery.",
           url: "https://yhnlhee.github.io/namsan/",
-          repoUrl: "https://github.com/yhnlhee/namsan", // <-- Input your GitHub repo link here
+          repoUrl: "https://github.com/yhnlhee/namsan",
           gradient: "linear-gradient(135deg, #dc2626 0%, #1d4ed8 100%)",
           icon: "https://upload.wikimedia.org/wikipedia/commons/0/09/Flag_of_South_Korea.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
         },
@@ -295,7 +292,7 @@
           tag: "Digital Exhibition",
           description: "Curated digital gallery with smooth layouts and refined aesthetic presentation.",
           url: "https://yhnlhee.github.io/aurelianagallery/",
-          repoUrl: "https://github.com/yhnlhee/aurelianagallery", // <-- Input your GitHub repo link here
+          repoUrl: "https://github.com/yhnlhee/aurelianagallery",
           gradient: "linear-gradient(135deg, #6d28d9 0%, #db2777 100%)",
           icon: "https://yhnlhee.github.io/aurelianagallery/logo/aurelianalogo.png"
         },
@@ -305,7 +302,7 @@
           tag: "RESTFUL API Integration",
           description: "Dynamic character explorer powered by live API data fetching and filtering.",
           url: "https://yhnlhee.github.io/charactersapi/",
-          repoUrl: "https://github.com/yhnlhee/charactersapi", // <-- Input your GitHub repo link here
+          repoUrl: "https://github.com/yhnlhee/charactersapi",
           gradient: "linear-gradient(135deg, #15803d 0%, #65a30d 100%)",
           icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBbPMqM6KfcKpoutL-GDeQ5Gl58s8bLt6RyZrt8nQpWw&s"
         },
@@ -314,8 +311,7 @@
           title: "Duckhunt",
           tag: "Group Collaboration Project",
           description: "Duckhunt: A simple duck hunting game.",
-          // url: "https://yhnlhee.github.io/charactersapi/",
-          repoUrl: "https://github.com/valleriavn/duckhunt", // <-- Input your GitHub repo link here
+          repoUrl: "https://github.com/valleriavn/duckhunt",
           gradient: "linear-gradient(135deg, #0369a1 0%, #38bdf8 100%)",
           icon: "https://github.com/yhnlhee/duckhunt/blob/main/img/icon.png?raw=true"
         }
@@ -490,6 +486,96 @@
     }
 
     /* ==========================================================================
+       DESIGN FOLDER CARD COMPONENT
+       ========================================================================== */
+    function DesignFolderCard({ design, isLaunching, onOpen }) {
+      const [brokenPeek, setBrokenPeek] = useState({});
+      const slides = normalizeDesignSlides(design.slides || [], design.title);
+      const frontSlide = slides[0];
+      const backSlide = slides[1] || slides[0];
+
+      return (
+        <button
+          type="button"
+          className={`design-folder-item folder-${design.folderColor || "manila"} ${
+            isLaunching ? "is-liquid-launching" : ""
+          }`}
+          onClick={(e) => onOpen(design, "design", e)}
+          aria-haspopup="dialog"
+          aria-label={`Open ${design.title} folder (${slides.length} items)`}
+        >
+          {/* Back Flap & Top-Left Folder Tab */}
+          <div className="folder-back" aria-hidden="true">
+            <span className="folder-top-tab"></span>
+          </div>
+
+          {/* Stacked Preview Cards Peeking Inside */}
+          <div className="folder-peek-stack" aria-hidden="true">
+            {backSlide && (
+              <div className="folder-peek-sheet sheet-back">
+                {backSlide.src && !brokenPeek[1] ? (
+                  <img
+                    src={backSlide.src}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    onError={() => setBrokenPeek((prev) => ({ ...prev, 1: true }))}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      borderRadius: "10px",
+                      background: backSlide.gradient
+                    }}
+                  />
+                )}
+              </div>
+            )}
+
+            {frontSlide && (
+              <div className="folder-peek-sheet sheet-front">
+                {frontSlide.src && !brokenPeek[0] ? (
+                  <img
+                    src={frontSlide.src}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    onError={() => setBrokenPeek((prev) => ({ ...prev, 0: true }))}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      borderRadius: "10px",
+                      background: frontSlide.gradient
+                    }}
+                  />
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Front Pocket & Top-Right Clip */}
+          <div className="folder-front">
+            <span className="folder-clip-tab" aria-hidden="true"></span>
+            <div className="folder-front-info">
+              <h3 className="folder-cert-title">{design.title}</h3>
+              <div className="folder-pills-row">
+                <span className="folder-category-pill">{design.tag}</span>
+                <span className="folder-count-pill">
+                  {slides.length} {slides.length === 1 ? "item" : "items"}
+                </span>
+              </div>
+            </div>
+          </div>
+        </button>
+      );
+    }
+
+    /* ==========================================================================
        FLOATING DOCK / FERRIS-WHEEL NAVIGATION
        ========================================================================== */
     function FloatingDock({ activeSection, onNavigate }) {
@@ -654,16 +740,19 @@
        MODAL LIGHTBOX:
        1. Certificates (from Cork Board) -> Polaroid Certificate Display
        2. Designs (from Folders) -> Multi-Photo Folder Gallery Viewer
+       3. Projects (from Trading Card Deck on Web/Tablet) -> Center Card Popup
        ========================================================================== */
-    function QuickLookModal({ preview, originRect, onClose }) {
+    function QuickLookModal({ preview, originRect, onClose, onProjectLaunch }) {
       const [phase, setPhase] = useState("entering");
       const [activeSlideIdx, setActiveSlideIdx] = useState(0);
       const [brokenSlides, setBrokenSlides] = useState({});
+      const [iconBroken, setIconBroken] = useState(false);
 
       useEffect(() => {
         if (!preview) return;
         setActiveSlideIdx(0);
         setBrokenSlides({});
+        setIconBroken(false);
         setPhase("entering");
         const raf = requestAnimationFrame(() => {
           requestAnimationFrame(() => setPhase("open"));
@@ -715,9 +804,13 @@
       }
 
       const isDesignFolder = preview.kind === "design";
+      const isProjectCard = preview.kind === "project";
       const slides = normalizeDesignSlides(preview.slides || [], preview.title);
       const currentSlide = slides[activeSlideIdx] || slides[0];
       const hasValidCurrentImg = currentSlide && currentSlide.src && !brokenSlides[activeSlideIdx];
+
+      const hasLiveUrl = Boolean(preview.url && preview.url.trim() !== "" && preview.url !== "#");
+      const hasRepoUrl = Boolean(preview.repoUrl && preview.repoUrl.trim() !== "" && preview.repoUrl !== "#");
 
       return (
         <div
@@ -727,7 +820,88 @@
           aria-labelledby="quicklookTitle"
           onClick={triggerClose}
         >
-          {isDesignFolder ? (
+          {isProjectCard ? (
+            <div
+              className={`project-tcg-modal is-${phase}`}
+              style={{
+                transformOrigin: `${originX} ${originY}`,
+                "--tcg-bg": preview.gradient || "linear-gradient(135deg, #0071e3 0%, #4f46e5 100%)"
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="project-modal-close-btn"
+                onClick={triggerClose}
+                aria-label="Close project card"
+                title="Close (Esc)"
+              >
+                &times;
+              </button>
+
+              <div className="tcg-modal-frame">
+                <div className="tcg-holo-foil" aria-hidden="true"></div>
+
+                {/* Card Top Header */}
+                <div className="tcg-modal-header">
+                  <span className="tcg-tag-badge">{preview.tag}</span>
+                  <span className="tcg-id-serial">NO. 0{preview.cardIndex || 1}</span>
+                </div>
+
+                {/* ID Picture / Logo Box */}
+                <div className="tcg-modal-id-window">
+                  {preview.icon && !iconBroken ? (
+                    <img
+                      src={preview.icon}
+                      alt={`${preview.title} logo`}
+                      onError={() => setIconBroken(true)}
+                    />
+                  ) : (
+                    <span className="tcg-fallback-initial">
+                      {preview.title ? preview.title.charAt(0) : "P"}
+                    </span>
+                  )}
+                </div>
+
+                {/* Title & Description Box */}
+                <div className="tcg-modal-info-panel">
+                  <div className="tcg-modal-title-row">
+                    <h3 id="quicklookTitle">{preview.title}</h3>
+                    <span className="tcg-verified-dot" title="Verified Build"></span>
+                  </div>
+                  <p className="tcg-modal-desc">{preview.description}</p>
+
+                  <div className="project-modal-actions">
+                    {hasLiveUrl && (
+                      <a
+                        href={preview.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-btn project-btn-primary"
+                        onClick={(e) => onProjectLaunch(preview.title, preview.url, e)}
+                      >
+                        <span>View Project</span>
+                        <ExternalArrowIcon />
+                      </a>
+                    )}
+
+                    {hasRepoUrl && (
+                      <a
+                        href={preview.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-btn project-btn-secondary"
+                        onClick={(e) => onProjectLaunch(preview.title, preview.repoUrl, e)}
+                      >
+                        <GitHubIcon />
+                        <span>View Documentation</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : isDesignFolder ? (
             <div
               className={`folder-gallery-modal is-${phase}`}
               style={{ transformOrigin: `${originX} ${originY}` }}
@@ -875,7 +1049,6 @@
                 &times;
               </button>
 
-              {/* 3D Pushpin matching the corkboard */}
               <span
                 className={`pushpin pushpin-modal pushpin-${preview.pinColor || "red"}`}
                 aria-hidden="true"
@@ -906,175 +1079,246 @@
     }
 
     /* ==========================================================================
-       DESIGN FOLDER CARD COMPONENT
+       PROJECTS SECTION:
+       - Web & Tablet (> 768px): Looped ID / Trading Card Deck with Side Buttons
+       - Mobile (<= 768px): Unchanged Original Bento Grid Cards
        ========================================================================== */
-    function DesignFolderCard({ design, isLaunching, onOpen }) {
-      const slides = normalizeDesignSlides(design.slides || [], design.title);
-      const primarySlide = slides[0] || {};
-      const secondarySlide = slides[1] || slides[0] || {};
-
-      const [primaryBroken, setPrimaryBroken] = useState(false);
-      const [secondaryBroken, setSecondaryBroken] = useState(false);
-
-      const showPrimaryImg = primarySlide.src && !primaryBroken;
-      const showSecondaryImg = secondarySlide.src && !secondaryBroken;
-
-      return (
-        <button
-          type="button"
-          className={`design-folder-item folder-${design.folderColor || "manila"} ${
-            isLaunching ? "is-liquid-launching" : ""
-          }`}
-          onClick={(e) => onOpen(design, "design", e)}
-          aria-haspopup="dialog"
-        >
-          {/* Back Flap & Top-Left Folder Tab */}
-          <div className="folder-back">
-            <span className="folder-top-tab"></span>
-          </div>
-
-          {/* Stacked Design Sheets Inside Folder */}
-          <div className="folder-peek-stack" aria-hidden="true">
-            <div
-              className="folder-peek-sheet sheet-back"
-              style={
-                !showSecondaryImg
-                  ? { background: secondarySlide.gradient || "linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)" }
-                  : undefined
-              }
-            >
-              {showSecondaryImg && (
-                <img
-                  src={secondarySlide.src}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  onError={() => setSecondaryBroken(true)}
-                />
-              )}
-            </div>
-
-            <div
-              className="folder-peek-sheet sheet-front"
-              style={
-                !showPrimaryImg
-                  ? { background: primarySlide.gradient || "linear-gradient(135deg, #FF9A9E 0%, #FECFEF 100%)" }
-                  : undefined
-              }
-            >
-              {showPrimaryImg && (
-                <img
-                  src={primarySlide.src}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  onError={() => setPrimaryBroken(true)}
-                />
-              )}
-            </div>
-          </div>
-
-          {/* Front Pocket with White Stripe & Binder Clip Tab */}
-          <div className="folder-front">
-            <div className="folder-white-stripe"></div>
-            <span className="folder-clip-tab" aria-hidden="true"></span>
-
-            <div className="folder-front-info">
-              <div className="folder-pills-row">
-                <span className="folder-category-pill">{design.tag || "Design"}</span>
-                <span className="folder-count-pill">
-                  {slides.length} {slides.length === 1 ? "pic" : "pics"}
-                </span>
-              </div>
-              <span className="folder-cert-title">{design.title}</span>
-            </div>
-          </div>
-        </button>
-      );
-    }
-
-/* ==========================================================================
-       PROJECTS BENTO GRID (Unified Layout for Desktop & Mobile + Conditional Buttons)
-       ========================================================================== */
-    function ProjectsBentoSection({ projects, launchingCard, onProjectLaunch }) {
+    function ProjectsBentoSection({ projects, launchingCard, onProjectLaunch, onProjectSelect }) {
       const [brokenIcons, setBrokenIcons] = useState({});
+      const [activeIdx, setActiveIdx] = useState(0);
+
+      const total = projects.length;
+
+      const handlePrev = () => {
+        setActiveIdx((prev) => (prev - 1 + total) % total);
+      };
+
+      const handleNext = () => {
+        setActiveIdx((prev) => (prev + 1) % total);
+      };
+
+      // Shortest circular distance for infinite looping fan
+      const getCircularOffset = (idx) => {
+        let diff = idx - activeIdx;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+        return diff;
+      };
 
       return (
         <div>
-          <p className="safari-note">
-            * Use the buttons below each project to launch the live site or view the GitHub repository documentation.
-          </p>
-          <div className="projects-bento-grid">
-            {projects.map((proj) => {
-              const showProjectIcon = proj.icon && !brokenIcons[proj.id];
-              const hasLiveUrl = Boolean(proj.url && proj.url.trim() !== "" && proj.url !== "#");
-              const hasRepoUrl = Boolean(proj.repoUrl && proj.repoUrl.trim() !== "" && proj.repoUrl !== "#");
+          {/* ==============================================================
+              1. WEB & TABLET VIEW: LOOPED TRADING / ID CARD DECK
+              ============================================================== */}
+          <div className="projects-deck-desktop-view">
+            <p className="safari-note">
+              Use the side buttons to cycle through the project cards, or click the center card to launch links.
+            </p>
 
-              return (
-                <article
-                  key={proj.id || proj.title}
-                  className={`project-bento-card liquid-app-card ${
-                    launchingCard === proj.title ? "is-liquid-launching is-project-launch" : ""
-                  }`}
-                >
-                  <div
-                    className="project-card-header"
-                    style={{
-                      background:
-                        proj.gradient || "linear-gradient(135deg, #0071e3 0%, #4f46e5 100%)"
-                    }}
-                  >
-                    <span className="project-tag">{proj.tag}</span>
-                    {showProjectIcon && (
-                      <span className="project-header-icon">
-                        <img
-                          src={proj.icon}
-                          alt={`${proj.title} icon`}
-                          onError={() =>
-                            setBrokenIcons((prev) => ({ ...prev, [proj.id]: true }))
-                          }
-                        />
-                      </span>
-                    )}
-                  </div>
+            <div className="tcg-deck-carousel-wrapper">
+              {/* Left Side Loop Button */}
+              <button
+                type="button"
+                className="tcg-side-nav-btn prev"
+                onClick={handlePrev}
+                aria-label="Previous project card"
+                title="Previous Card"
+              >
+                &#8249;
+              </button>
 
-                  <div className="project-card-body">
-                    <h3>{proj.title}</h3>
-                    <p>{proj.description}</p>
+              {/* Fanned Card Stage */}
+              <div className="tcg-deck-stage">
+                {projects.map((proj, idx) => {
+                  const offset = getCircularOffset(idx);
+                  const absOffset = Math.abs(offset);
+                  const isCenter = offset === 0;
+                  const isVisible = absOffset <= 3;
+                  const showProjectIcon = proj.icon && !brokenIcons[proj.id];
 
-                    {(hasLiveUrl || hasRepoUrl) && (
-                      <div className="project-card-actions">
-                        {hasLiveUrl && (
-                          <a
-                            href={proj.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="project-btn project-btn-primary"
-                            onClick={(e) => onProjectLaunch(proj.title, proj.url, e)}
-                          >
-                            <span>View Project</span>
-                            <ExternalArrowIcon />
-                          </a>
-                        )}
+                  const translateX = offset * 145;
+                  const translateY = isCenter ? -10 : absOffset * 16;
+                  const rotateDeg = offset * 7;
+                  const scaleVal = isCenter ? 1 : Math.max(0.76, 1 - absOffset * 0.08);
+                  const zIndexVal = 30 - absOffset;
+                  const opacityVal = isVisible ? Math.max(0.45, 1 - absOffset * 0.18) : 0;
 
-                        {hasRepoUrl && (
-                          <a
-                            href={proj.repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="project-btn project-btn-secondary"
-                            onClick={(e) => onProjectLaunch(proj.title, proj.repoUrl, e)}
-                          >
-                            <GitHubIcon />
-                            <span>View Documentation</span>
-                          </a>
-                        )}
+                  return (
+                    <button
+                      key={proj.id || proj.title}
+                      type="button"
+                      className={`tcg-id-card ${isCenter ? "is-center-card" : "is-side-card"} ${
+                        launchingCard === proj.title ? "is-liquid-launching" : ""
+                      }`}
+                      style={{
+                        "--tcg-bg":
+                          proj.gradient || "linear-gradient(135deg, #0071e3 0%, #4f46e5 100%)",
+                        zIndex: zIndexVal,
+                        opacity: opacityVal,
+                        pointerEvents: isVisible ? "auto" : "none",
+                        transform: `translate3d(${translateX}px, ${translateY}px, 0) rotate(${rotateDeg}deg) scale(${scaleVal})`
+                      }}
+                      onClick={(e) => {
+                        if (isCenter) {
+                          onProjectSelect({ ...proj, cardIndex: idx + 1 }, "project", e);
+                        } else {
+                          setActiveIdx(idx);
+                        }
+                      }}
+                      aria-label={
+                        isCenter
+                          ? `Open ${proj.title} details`
+                          : `Bring ${proj.title} card to center`
+                      }
+                    >
+                      <div className="tcg-card-inner">
+                        <div className="tcg-holo-foil" aria-hidden="true"></div>
+
+                        {/* Top ID Header */}
+                        <div className="tcg-card-header">
+                          <span className="tcg-card-tag">{proj.tag}</span>
+                          <span className="tcg-card-no">#{String(idx + 1).padStart(2, "0")}</span>
+                        </div>
+
+                        {/* Center ID Photo / Logo Frame */}
+                        <div className="tcg-id-photo-box">
+                          {showProjectIcon ? (
+                            <img
+                              src={proj.icon}
+                              alt={`${proj.title} logo`}
+                              onError={() =>
+                                setBrokenIcons((prev) => ({ ...prev, [proj.id]: true }))
+                              }
+                            />
+                          ) : (
+                            <span className="tcg-fallback-initial">{proj.title.charAt(0)}</span>
+                          )}
+                        </div>
+
+                        {/* Bottom Title & Description Box */}
+                        <div className="tcg-card-body-box">
+                          <div className="tcg-card-title-row">
+                            <h3 className="tcg-card-title">{proj.title}</h3>
+                            <span className="tcg-card-dot" aria-hidden="true"></span>
+                          </div>
+                          <p className="tcg-card-desc">{proj.description}</p>
+                        </div>
                       </div>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Right Side Loop Button */}
+              <button
+                type="button"
+                className="tcg-side-nav-btn next"
+                onClick={handleNext}
+                aria-label="Next project card"
+                title="Next Card"
+              >
+                &#8250;
+              </button>
+            </div>
+
+            {/* Deck Counter & Quick Dots */}
+            <div className="tcg-deck-footer-controls">
+              <span className="tcg-deck-counter">
+                Project {activeIdx + 1} of {total}
+              </span>
+              <div className="tcg-deck-dots" role="tablist" aria-label="Select project card">
+                {projects.map((p, i) => (
+                  <button
+                    key={p.id || i}
+                    type="button"
+                    className={`tcg-dot-btn ${i === activeIdx ? "is-active" : ""}`}
+                    onClick={() => setActiveIdx(i)}
+                    aria-label={`Show ${p.title}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* ==============================================================
+              2. MOBILE VIEW (<= 768px): UNCHANGED ORIGINAL BENTO GRID
+              ============================================================== */}
+          <div className="projects-mobile-view">
+            <p className="safari-note">
+              - Use the buttons below each project to launch the live site or view the GitHub repository documentation.
+            </p>
+            <div className="projects-bento-grid">
+              {projects.map((proj) => {
+                const showProjectIcon = proj.icon && !brokenIcons[proj.id];
+                const hasLiveUrl = Boolean(proj.url && proj.url.trim() !== "" && proj.url !== "#");
+                const hasRepoUrl = Boolean(proj.repoUrl && proj.repoUrl.trim() !== "" && proj.repoUrl !== "#");
+
+                return (
+                  <article
+                    key={proj.id || proj.title}
+                    className={`project-bento-card liquid-app-card ${
+                      launchingCard === proj.title ? "is-liquid-launching is-project-launch" : ""
+                    }`}
+                  >
+                    <div
+                      className="project-card-header"
+                      style={{
+                        background:
+                          proj.gradient || "linear-gradient(135deg, #0071e3 0%, #4f46e5 100%)"
+                      }}
+                    >
+                      <span className="project-tag">{proj.tag}</span>
+                      {showProjectIcon && (
+                        <span className="project-header-icon">
+                          <img
+                            src={proj.icon}
+                            alt={`${proj.title} icon`}
+                            onError={() =>
+                              setBrokenIcons((prev) => ({ ...prev, [proj.id]: true }))
+                            }
+                          />
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="project-card-body">
+                      <h3>{proj.title}</h3>
+                      <p>{proj.description}</p>
+
+                      {(hasLiveUrl || hasRepoUrl) && (
+                        <div className="project-card-actions">
+                          {hasLiveUrl && (
+                            <a
+                              href={proj.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="project-btn project-btn-primary"
+                              onClick={(e) => onProjectLaunch(proj.title, proj.url, e)}
+                            >
+                              <span>View Project</span>
+                              <ExternalArrowIcon />
+                            </a>
+                          )}
+
+                          {hasRepoUrl && (
+                            <a
+                              href={proj.repoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="project-btn project-btn-secondary"
+                              onClick={(e) => onProjectLaunch(proj.title, proj.repoUrl, e)}
+                            >
+                              <GitHubIcon />
+                              <span>View Documentation</span>
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </div>
       );
@@ -1091,7 +1335,6 @@
 
       useScrollReveal();
 
-      // Auto-fit single-line Polaroid certificate titles on mobile
       useEffect(() => {
         const fitPolaroidTitles = () => {
           const isMobile = window.matchMedia("(max-width: 768px)").matches;
@@ -1206,20 +1449,16 @@
 
       return (
         <div className="macos-desktop">
-          {/* Colorful Ambient Wallpaper Blobs */}
           <div className="ambient-wallpaper" aria-hidden="true">
             <div className="blob blob-1"></div>
             <div className="blob blob-2"></div>
             <div className="blob blob-3"></div>
           </div>
 
-          {/* Floating Rounded Header */}
           <FloatingDock activeSection={activeSection} onNavigate={scrollToSection} />
 
           <main className="desktop-workspace">
-            {/* ================================================================
-                HERO SECTION
-                ================================================================ */}
+            {/* HERO SECTION */}
             <section id="home" className="hero-section">
               <img
                 src={PORTFOLIO_DATA.profile.heroBg}
@@ -1287,9 +1526,7 @@
               </div>
             </section>
 
-            {/* ================================================================
-                ABOUT SECTION
-                ================================================================ */}
+            {/* ABOUT SECTION */}
             <section id="about" className="workspace-section">
               <div className="section-container">
                 <div className="section-header reveal-up">
@@ -1297,7 +1534,7 @@
                   <h2 className="section-heading">Designed with purpose. Built with code.</h2>
                 </div>
 
-                <MacWindow title="About Me  — Finder" badge="Profile">
+                <MacWindow title="About Me — Finder" badge="Profile">
                   <div className="about-grid">
                     <div className="about-avatar-card">
                       <div className="about-id-photo-frame">
@@ -1349,9 +1586,7 @@
               </div>
             </section>
 
-            {/* ================================================================
-                RÉSUMÉ SECTION
-                ================================================================ */}
+            {/* RÉSUMÉ SECTION */}
             <section id="cv" className="workspace-section">
               <div className="section-container">
                 <div className="section-header reveal-up">
@@ -1410,7 +1645,7 @@
                     </div>
                   </MacWindow>
 
-                  {/* Certificates Section — Large Cork Board with 3D Pushpins */}
+                  {/* Certificates Section */}
                   <div id="certifications">
                     <MacWindow title="Certificates — Achievement Pinboard" badge={`${PORTFOLIO_DATA.certificates.length} Pinned`}>
                       <div className="corkboard-frame">
@@ -1465,9 +1700,7 @@
               </div>
             </section>
 
-            {/* ================================================================
-                SKILLS SECTION
-                ================================================================ */}
+            {/* SKILLS SECTION */}
             <section id="skills" className="workspace-section">
               <div className="section-container">
                 <div className="section-header reveal-up">
@@ -1519,9 +1752,7 @@
               </div>
             </section>
 
-            {/* ================================================================
-                PORTFOLIO SECTION
-                ================================================================ */}
+            {/* PORTFOLIO SECTION */}
             <section id="portfolio" className="workspace-section">
               <div className="section-container">
                 <div className="section-header reveal-up">
@@ -1529,7 +1760,7 @@
                   <h2 className="section-heading">Portfolio</h2>
                 </div>
 
-                {/* Designs Subsection — Tabbed Project Folders */}
+                {/* Designs Subsection */}
                 <MacWindow title="Designs — Project Folders" badge={`${PORTFOLIO_DATA.designs.length} Folders`} className="mb-window">
                   <p className="safari-note">Hover a project folder to peek further inside, or click to browse all images.</p>
                   <div className="design-folders-grid">
@@ -1544,21 +1775,20 @@
                   </div>
                 </MacWindow>
 
-                {/* Live Projects Subsection — Unified Bento Grid Cards */}
+                {/* Projects Subsection — Looped ID/Trading Cards on Web/Tablet, Original Bento on Mobile */}
                 <MacWindow title="Projects — Web & App Builds" badge={`${PORTFOLIO_DATA.projects.length} Projects`}>
                   <ProjectsBentoSection
                     projects={PORTFOLIO_DATA.projects}
                     launchingCard={launchingCard}
                     onProjectLaunch={handleLiquidProjectLaunch}
+                    onProjectSelect={handleLiquidPreview}
                   />
                 </MacWindow>
               </div>
             </section>
           </main>
 
-          {/* ==================================================================
-              FOOTER
-              ================================================================== */}
+          {/* FOOTER */}
           <footer className="macos-footer">
             <div className="footer-glass-card">
               <h2 className="footer-name">{PORTFOLIO_DATA.profile.name}</h2>
@@ -1586,12 +1816,13 @@
             </div>
           </footer>
 
-          {/* Polaroid Certificate & Multi-Photo Folder Gallery Modal */}
+          {/* Polaroid Certificate, Multi-Photo Folder & Trading Card Project Popup Modal */}
           {previewState.item && (
             <QuickLookModal
               preview={previewState.item}
               originRect={previewState.originRect}
               onClose={() => setPreviewState({ item: null, originRect: null })}
+              onProjectLaunch={handleLiquidProjectLaunch}
             />
           )}
         </div>
