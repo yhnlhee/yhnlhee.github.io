@@ -213,7 +213,7 @@
           ]
         },
         {
-          title: "BananaQ Prototype",
+          title: "BananaQ UI",
           tag: "App Design",
           folderColor: "green",
           text: "Interactive mobile application wireframes and screens.",
@@ -239,6 +239,36 @@
         }
       ],
       projects: [
+                {
+          id: "Bananaq",
+          title: "BananaQ",
+          tag: "Group Collaboration Project",
+          description: "BananaQ: Banana leaf disease detection and recommendation application.",
+          // url: "https://yhnlhee.github.io/charactersapi/",
+          repoUrl: "https://github.com/valleriavn/BananaQ", // <-- Input your GitHub repo link here
+          gradient: "linear-gradient(135deg, #d97706 0%, #22c55e 100%)",
+          icon: "/assets/BananaQ/logo.png"
+        },
+        {
+          id: "Airlyft",
+          title: "Airlyft",
+          tag: "Group Collaboration Project",
+          description: "Airlyft: Private aircraft booking platform.",
+          // url: "https://yhnlhee.github.io/charactersapi/",
+          repoUrl: "https://github.com/valleriavn/airlyft", // <-- Input your GitHub repo link here
+          gradient: "linear-gradient(135deg, #0369a1 0%, #38bdf8 100%)",
+          icon: "https://github.com/valleriavn/airlyft/blob/main/assets/img/icon.png?raw=true"
+        },
+        {
+          id: "aureliana python",
+          title: "Aureliana Jewelry",
+          tag: "OOP Python Project",
+          description: "Object-oriented programming project simulating a jewelry store management system with classes and methods.",
+          // url: "https://yhnlhee.github.io/charactersapi/",
+          repoUrl: "https://github.com/yhnlhee/aureliana-jewelry", // <-- Input your GitHub repo link here
+          gradient: "linear-gradient(135deg, #b45309 0%, #eab308 100%)",
+          icon: "https://yhnlhee.github.io/aurelianagallery/logo/aurelianalogo.png"
+        },
         {
           id: "avp",
           title: "Apple Vision Pro",
@@ -246,7 +276,7 @@
           description: "Interactive spatial computing showcase inspired by modern hardware storytelling.",
           url: "https://yhnlhee.github.io/avpshowcase/",
           repoUrl: "https://github.com/yhnlhee/avpshowcase", // <-- Input your GitHub repo link here
-          gradient: "linear-gradient(135deg, #1e293b 0%, #3b82f6 100%)",
+          gradient: "linear-gradient(135deg, #0f172a 0%, #2563eb 100%)",
           icon: "https://www.apple.com/v/apple-vision-pro/l/images/overview/hero/hero__cvgr5aj1ttsi_large_2x.jpg"
         },
         {
@@ -256,7 +286,7 @@
           description: "Visual web experience highlighting Seoul's iconic landmark and scenery.",
           url: "https://yhnlhee.github.io/namsan/",
           repoUrl: "https://github.com/yhnlhee/namsan", // <-- Input your GitHub repo link here
-          gradient: "linear-gradient(135deg, #0284c7 0%, #6366f1 100%)",
+          gradient: "linear-gradient(135deg, #dc2626 0%, #1d4ed8 100%)",
           icon: "https://upload.wikimedia.org/wikipedia/commons/0/09/Flag_of_South_Korea.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
         },
         {
@@ -266,28 +296,28 @@
           description: "Curated digital gallery with smooth layouts and refined aesthetic presentation.",
           url: "https://yhnlhee.github.io/aurelianagallery/",
           repoUrl: "https://github.com/yhnlhee/aurelianagallery", // <-- Input your GitHub repo link here
-          gradient: "linear-gradient(135deg, #7c3aed 0%, #ec4899 100%)",
+          gradient: "linear-gradient(135deg, #6d28d9 0%, #db2777 100%)",
           icon: "https://yhnlhee.github.io/aurelianagallery/logo/aurelianalogo.png"
         },
         {
           id: "rickmorty",
-          title: "Rick and Morty Wiki",
-          tag: "REST API Integration",
+          title: "Rick and Morty API",
+          tag: "RESTFUL API Integration",
           description: "Dynamic character explorer powered by live API data fetching and filtering.",
           url: "https://yhnlhee.github.io/charactersapi/",
           repoUrl: "https://github.com/yhnlhee/charactersapi", // <-- Input your GitHub repo link here
-          gradient: "linear-gradient(135deg, #059669 0%, #0d9488 100%)",
+          gradient: "linear-gradient(135deg, #15803d 0%, #65a30d 100%)",
           icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBbPMqM6KfcKpoutL-GDeQ5Gl58s8bLt6RyZrt8nQpWw&s"
         },
-              {
-          id: "aureliana python",
-          title: "Aureliana Jewelry",
-          tag: "OOP Python Project",
-          description: "Object-oriented programming project simulating a jewelry store management system with classes and methods.",
-          url: "https://yhnlhee.github.io/charactersapi/",
-          repoUrl: "https://github.com/yhnlhee/charactersapi", // <-- Input your GitHub repo link here
-          gradient: "linear-gradient(135deg, #059669 0%, #0d9488 100%)",
-          icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBbPMqM6KfcKpoutL-GDeQ5Gl58s8bLt6RyZrt8nQpWw&s"
+        {
+          id: "Duckhunt",
+          title: "Duckhunt",
+          tag: "Group Collaboration Project",
+          description: "Duckhunt: A simple duck hunting game.",
+          // url: "https://yhnlhee.github.io/charactersapi/",
+          repoUrl: "https://github.com/valleriavn/duckhunt", // <-- Input your GitHub repo link here
+          gradient: "linear-gradient(135deg, #0369a1 0%, #38bdf8 100%)",
+          icon: "https://github.com/yhnlhee/duckhunt/blob/main/img/icon.png?raw=true"
         }
       ],
       socials: [
@@ -963,8 +993,8 @@
       );
     }
 
-    /* ==========================================================================
-       PROJECTS BENTO GRID (Unified Layout for Desktop & Mobile + 2 Buttons)
+/* ==========================================================================
+       PROJECTS BENTO GRID (Unified Layout for Desktop & Mobile + Conditional Buttons)
        ========================================================================== */
     function ProjectsBentoSection({ projects, launchingCard, onProjectLaunch }) {
       const [brokenIcons, setBrokenIcons] = useState({});
@@ -977,6 +1007,8 @@
           <div className="projects-bento-grid">
             {projects.map((proj) => {
               const showProjectIcon = proj.icon && !brokenIcons[proj.id];
+              const hasLiveUrl = Boolean(proj.url && proj.url.trim() !== "" && proj.url !== "#");
+              const hasRepoUrl = Boolean(proj.repoUrl && proj.repoUrl.trim() !== "" && proj.repoUrl !== "#");
 
               return (
                 <article
@@ -1010,29 +1042,35 @@
                     <h3>{proj.title}</h3>
                     <p>{proj.description}</p>
 
-                    <div className="project-card-actions">
-                      <a
-                        href={proj.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-btn project-btn-primary"
-                        onClick={(e) => onProjectLaunch(proj.title, proj.url, e)}
-                      >
-                        <span>View Project</span>
-                        <ExternalArrowIcon />
-                      </a>
+                    {(hasLiveUrl || hasRepoUrl) && (
+                      <div className="project-card-actions">
+                        {hasLiveUrl && (
+                          <a
+                            href={proj.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-btn project-btn-primary"
+                            onClick={(e) => onProjectLaunch(proj.title, proj.url, e)}
+                          >
+                            <span>View Project</span>
+                            <ExternalArrowIcon />
+                          </a>
+                        )}
 
-                      <a
-                        href={proj.repoUrl || "#"}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-btn project-btn-secondary"
-                        onClick={(e) => onProjectLaunch(proj.title, proj.repoUrl, e)}
-                      >
-                        <GitHubIcon />
-                        <span>View Documentation</span>
-                      </a>
-                    </div>
+                        {hasRepoUrl && (
+                          <a
+                            href={proj.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-btn project-btn-secondary"
+                            onClick={(e) => onProjectLaunch(proj.title, proj.repoUrl, e)}
+                          >
+                            <GitHubIcon />
+                            <span>View Documentation</span>
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </article>
               );
